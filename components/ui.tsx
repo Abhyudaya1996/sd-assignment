@@ -1,37 +1,144 @@
 import type { ReactNode } from "react";
+import Link from "next/link";
 import Reveal from "./Reveal";
+import {
+  IconInfo,
+  IconWarn,
+  IconCheck,
+  IconTarget,
+  IconQuestion,
+  IconArrow,
+  PART_ICONS,
+} from "./icons";
 
-/* ---------- page + section scaffolding ---------- */
+/* ================= page shell ================= */
+
+export function Article({ children }: { children: ReactNode }) {
+  return (
+    <main className="mx-auto w-full max-w-[780px] px-5 py-12 sm:px-10 sm:py-16">
+      <article>{children}</article>
+    </main>
+  );
+}
+
+/* ================= part header ================= */
 
 export function PartHeader({
+  href,
   part,
   title,
   brief,
-  meta,
 }: {
+  href: string;
   part: string;
   title: string;
   brief: string;
-  meta?: string;
 }) {
+  const Icon = PART_ICONS[href] ?? IconInfo;
   return (
-    <header className="rise border-b border-line pb-10">
-      <p className="text-[11px] font-medium uppercase tracking-[0.18em] text-accent">
+    <header className="rise">
+      <Icon className="h-11 w-11 text-ink" strokeWidth={1.25} />
+      <p className="mt-5 text-[12px] font-semibold uppercase tracking-[0.1em] text-faint">
         {part}
       </p>
-      <h1 className="mt-3 font-serif text-[2.1rem] leading-[1.15] tracking-tight text-ink sm:text-[2.6rem]">
+      <h1 className="mt-2 text-[2.35rem] font-bold leading-[1.15] tracking-[-0.02em] text-ink sm:text-[2.75rem]">
         {title}
       </h1>
-      {meta && <p className="mt-3 text-sm text-muted">{meta}</p>}
-      <div className="mt-7 rounded-lg border border-line bg-surface px-5 py-4">
-        <p className="text-[11px] font-medium uppercase tracking-[0.14em] text-faint">
-          What the brief asked
+      <details className="group mt-6 rounded-md border border-line bg-shell">
+        <summary className="flex cursor-pointer list-none items-center gap-2 px-4 py-3 text-[13.5px] font-medium text-muted transition-colors hover:text-ink">
+          <svg
+            viewBox="0 0 24 24"
+            className="h-3.5 w-3.5 shrink-0 transition-transform duration-200 group-open:rotate-90"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            aria-hidden
+          >
+            <path d="m9 6 6 6-6 6" />
+          </svg>
+          What the brief asked for
+        </summary>
+        <p className="border-t border-line px-4 py-3 text-[14px] leading-relaxed text-muted">
+          {brief}
         </p>
-        <p className="mt-2 text-[14.5px] leading-relaxed text-muted">{brief}</p>
-      </div>
+      </details>
     </header>
   );
 }
+
+/* ================= problem / answer / detail ================= */
+
+export function Problem({ children }: { children: ReactNode }) {
+  return (
+    <Reveal>
+      <section className="mt-10">
+        <div className="flex items-center gap-2">
+          <IconQuestion className="h-4 w-4 text-faint" />
+          <h2 className="text-[12px] font-semibold uppercase tracking-[0.1em] text-faint">
+            The problem
+          </h2>
+        </div>
+        <div className="doc mt-3 text-[17px] leading-[1.7] text-ink">
+          {children}
+        </div>
+      </section>
+    </Reveal>
+  );
+}
+
+export function Answer({
+  points,
+  children,
+}: {
+  points?: ReactNode[];
+  children?: ReactNode;
+}) {
+  return (
+    <Reveal>
+      <section className="mt-8 rounded-lg border border-line bg-block p-6 sm:p-7">
+        <div className="flex items-center gap-2">
+          <IconCheck className="h-4 w-4 text-good" />
+          <h2 className="text-[12px] font-semibold uppercase tracking-[0.1em] text-good">
+            My answer, up front
+          </h2>
+        </div>
+        {children && <div className="doc mt-3">{children}</div>}
+        {points && (
+          <ol className="mt-4 space-y-3">
+            {points.map((p, i) => (
+              <li key={i} className="flex gap-3 text-[15.5px] leading-relaxed">
+                <span className="mt-[3px] flex h-[19px] w-[19px] shrink-0 items-center justify-center rounded-full bg-ink text-[11px] font-semibold text-white">
+                  {i + 1}
+                </span>
+                <span>{p}</span>
+              </li>
+            ))}
+          </ol>
+        )}
+      </section>
+    </Reveal>
+  );
+}
+
+export function DetailStart({ note }: { note?: string }) {
+  return (
+    <Reveal>
+      <div className="mt-14 flex items-center gap-3">
+        <h2 className="text-[12px] font-semibold uppercase tracking-[0.1em] text-faint">
+          The detail
+        </h2>
+        <span className="h-px flex-1 bg-line" />
+      </div>
+      {note && (
+        <p className="mt-2 text-[13.5px] leading-relaxed text-faint">{note}</p>
+      )}
+    </Reveal>
+  );
+}
+
+/* ================= sections ================= */
 
 export function Section({
   n,
@@ -46,16 +153,16 @@ export function Section({
 }) {
   return (
     <Reveal>
-      <section id={id} className="scroll-mt-28 border-t border-line-soft pt-10">
-        <h2 className="flex items-baseline gap-3 font-serif text-[1.5rem] leading-snug tracking-tight text-ink">
+      <section id={id} className="mt-10 scroll-mt-24">
+        <h3 className="flex items-baseline gap-2.5 text-[1.2rem] font-semibold leading-snug tracking-[-0.01em] text-ink">
           {n && (
-            <span className="shrink-0 text-sm font-sans font-medium text-faint tabular-nums">
+            <span className="shrink-0 text-[14px] font-medium tabular-nums text-faint">
               {n}
             </span>
           )}
           {title}
-        </h2>
-        <div className="prose-doc mt-4">{children}</div>
+        </h3>
+        <div className="doc mt-3">{children}</div>
       </section>
     </Reveal>
   );
@@ -63,50 +170,72 @@ export function Section({
 
 export function Sub({ children }: { children: ReactNode }) {
   return (
-    <h3 className="mt-8 mb-3 text-[15px] font-semibold tracking-tight text-ink">
+    <h4 className="mt-7 mb-2 text-[15px] font-semibold tracking-[-0.01em] text-ink">
       {children}
-    </h3>
+    </h4>
   );
 }
 
-/* ---------- callouts ---------- */
+/* ================= callout ================= */
 
-export function Note({
+const TONES = {
+  neutral: {
+    box: "border-line bg-block",
+    icon: "text-muted",
+    label: "text-muted",
+    Icon: IconInfo,
+  },
+  accent: {
+    box: "border-[#cfe3f8] bg-accent-soft",
+    icon: "text-accent",
+    label: "text-accent",
+    Icon: IconTarget,
+  },
+  flag: {
+    box: "border-[#ebd7bd] bg-flag-soft",
+    icon: "text-flag",
+    label: "text-flag",
+    Icon: IconWarn,
+  },
+  good: {
+    box: "border-[#c9e3d6] bg-good-soft",
+    icon: "text-good",
+    label: "text-good",
+    Icon: IconCheck,
+  },
+} as const;
+
+export function Callout({
   label,
   tone = "neutral",
   children,
 }: {
   label?: string;
-  tone?: "neutral" | "accent" | "flag";
+  tone?: keyof typeof TONES;
   children: ReactNode;
 }) {
-  const tones = {
-    neutral: "border-line bg-surface",
-    accent: "border-[#c7d7fe] bg-accent-soft",
-    flag: "border-[#fcd9a0] bg-flag-soft",
-  } as const;
-
-  const labelTones = {
-    neutral: "text-faint",
-    accent: "text-accent",
-    flag: "text-flag",
-  } as const;
-
+  const t = TONES[tone];
+  const Icon = t.Icon;
   return (
-    <div className={`my-6 rounded-lg border px-5 py-4 ${tones[tone]}`}>
-      {label && (
-        <p
-          className={`mb-2 text-[11px] font-medium uppercase tracking-[0.14em] ${labelTones[tone]}`}
-        >
-          {label}
-        </p>
-      )}
-      <div className="text-[15px] leading-relaxed [&>p+p]:mt-3">{children}</div>
+    <div className={`my-5 flex gap-3.5 rounded-md border px-4 py-3.5 ${t.box}`}>
+      <Icon className={`mt-[3px] h-[18px] w-[18px] shrink-0 ${t.icon}`} />
+      <div className="min-w-0">
+        {label && (
+          <p
+            className={`mb-1 text-[11.5px] font-semibold uppercase tracking-[0.08em] ${t.label}`}
+          >
+            {label}
+          </p>
+        )}
+        <div className="text-[15px] leading-relaxed [&>p+p]:mt-2.5">
+          {children}
+        </div>
+      </div>
     </div>
   );
 }
 
-/* ---------- lists ---------- */
+/* ================= lists ================= */
 
 export function List({
   children,
@@ -116,7 +245,7 @@ export function List({
   ordered?: boolean;
 }) {
   const cls =
-    "mt-3 space-y-2.5 text-[15.5px] leading-relaxed marker:text-faint " +
+    "mt-3 space-y-2 text-[15.5px] leading-relaxed marker:text-faint " +
     (ordered ? "list-decimal pl-5" : "list-disc pl-5");
   return ordered ? (
     <ol className={cls}>{children}</ol>
@@ -125,7 +254,7 @@ export function List({
   );
 }
 
-/* ---------- tables ---------- */
+/* ================= table ================= */
 
 type Align = "left" | "right";
 
@@ -143,16 +272,16 @@ export function Table({
   caption?: string;
 }) {
   return (
-    <figure className="my-6">
-      <div className="table-scroll rounded-lg border border-line">
-        <table className="w-full border-collapse text-[14px]">
+    <figure className="my-5">
+      <div className="table-scroll rounded-md border border-line">
+        <table className="w-full border-collapse text-[13.5px]">
           <thead>
-            <tr className="bg-surface">
+            <tr className="bg-shell">
               {head.map((h, i) => (
                 <th
                   key={i}
                   scope="col"
-                  className={`whitespace-nowrap border-b border-line px-4 py-3 font-medium text-ink ${
+                  className={`whitespace-nowrap border-b border-line px-3.5 py-2.5 font-semibold text-ink ${
                     align[i] === "right" ? "text-right" : "text-left"
                   }`}
                 >
@@ -165,16 +294,16 @@ export function Table({
             {rows.map((row, r) => (
               <tr
                 key={r}
-                className={`border-b border-line-soft last:border-0 transition-colors duration-150 hover:bg-surface ${
-                  highlight.includes(r) ? "bg-accent-soft/60" : ""
+                className={`border-b border-line-soft transition-colors duration-150 last:border-0 hover:bg-shell ${
+                  highlight.includes(r) ? "bg-accent-soft" : ""
                 }`}
               >
                 {row.map((cell, c) => (
                   <td
                     key={c}
-                    className={`px-4 py-3 align-top ${
+                    className={`px-3.5 py-2.5 align-top leading-relaxed ${
                       align[c] === "right"
-                        ? "text-right tabular-nums whitespace-nowrap"
+                        ? "whitespace-nowrap text-right tabular-nums"
                         : "text-left"
                     } ${c === 0 ? "text-ink" : "text-body"}`}
                   >
@@ -187,7 +316,7 @@ export function Table({
         </table>
       </div>
       {caption && (
-        <figcaption className="mt-2.5 text-[13px] leading-relaxed text-faint">
+        <figcaption className="mt-2 text-[12.5px] leading-relaxed text-faint">
           {caption}
         </figcaption>
       )}
@@ -195,7 +324,7 @@ export function Table({
   );
 }
 
-/* ---------- the ranked recommendation blocks in Part A ---------- */
+/* ================= ranked pick card ================= */
 
 export function Pick({
   rank,
@@ -212,43 +341,40 @@ export function Pick({
 }) {
   return (
     <Reveal>
-      <div className="mt-6 rounded-xl border border-line bg-white p-6 transition-shadow duration-300 hover:shadow-[0_1px_3px_rgba(15,23,42,0.06),0_12px_28px_-12px_rgba(15,23,42,0.14)]">
-        <div className="flex items-start gap-4">
-          <span className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-ink text-[13px] font-semibold text-white">
+      <div className="mt-5 rounded-lg border border-line p-5 transition-colors duration-200 hover:border-faint sm:p-6">
+        <div className="flex items-center gap-3">
+          <span className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-ink text-[12px] font-semibold text-white">
             {rank}
           </span>
-          <div className="min-w-0">
-            <h3 className="font-serif text-[1.3rem] leading-snug tracking-tight text-ink">
-              {title}
-            </h3>
-            <div className="prose-doc mt-3 text-[15.5px]">{children}</div>
-
-            <dl className="mt-5 grid gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-2">
-              <div className="bg-surface px-4 py-3.5">
-                <dt className="text-[11px] font-medium uppercase tracking-[0.14em] text-faint">
-                  Primary metric
-                </dt>
-                <dd className="mt-1.5 text-[14.5px] leading-relaxed text-body">
-                  {metric}
-                </dd>
-              </div>
-              <div className="bg-surface px-4 py-3.5">
-                <dt className="text-[11px] font-medium uppercase tracking-[0.14em] text-flag">
-                  Risk
-                </dt>
-                <dd className="mt-1.5 text-[14.5px] leading-relaxed text-body">
-                  {risk}
-                </dd>
-              </div>
-            </dl>
-          </div>
+          <h4 className="text-[1.05rem] font-semibold leading-snug tracking-[-0.01em] text-ink">
+            {title}
+          </h4>
         </div>
+        <div className="doc mt-3">{children}</div>
+        <dl className="mt-5 grid gap-px overflow-hidden rounded-md border border-line bg-line sm:grid-cols-2">
+          <div className="bg-shell px-4 py-3">
+            <dt className="text-[11.5px] font-semibold uppercase tracking-[0.08em] text-faint">
+              Primary metric
+            </dt>
+            <dd className="mt-1 text-[14px] leading-relaxed text-body">
+              {metric}
+            </dd>
+          </div>
+          <div className="bg-shell px-4 py-3">
+            <dt className="text-[11.5px] font-semibold uppercase tracking-[0.08em] text-flag">
+              Risk
+            </dt>
+            <dd className="mt-1 text-[14px] leading-relaxed text-body">
+              {risk}
+            </dd>
+          </div>
+        </dl>
       </div>
     </Reveal>
   );
 }
 
-/* ---------- next / prev ---------- */
+/* ================= prev / next ================= */
 
 export function PageNav({
   prev,
@@ -258,45 +384,38 @@ export function PageNav({
   next?: { href: string; label: string };
 }) {
   return (
-    <nav className="mt-16 flex items-stretch gap-4 border-t border-line pt-8">
+    <nav className="mt-16 flex items-stretch gap-3 border-t border-line pt-6">
       {prev ? (
-        <a
+        <Link
           href={prev.href}
-          className="group flex-1 rounded-lg border border-line px-5 py-4 transition-colors duration-200 hover:border-faint hover:bg-surface"
+          className="flex-1 rounded-md border border-line px-4 py-3 transition-colors duration-200 hover:bg-shell"
         >
-          <span className="text-[11px] uppercase tracking-[0.14em] text-faint">
+          <span className="text-[11.5px] uppercase tracking-[0.08em] text-faint">
             Previous
           </span>
-          <span className="mt-1 block text-[15px] font-medium text-ink">
+          <span className="mt-0.5 block text-[14.5px] font-medium text-ink">
             {prev.label}
           </span>
-        </a>
+        </Link>
       ) : (
         <span className="flex-1" />
       )}
       {next ? (
-        <a
+        <Link
           href={next.href}
-          className="group flex-1 rounded-lg border border-line px-5 py-4 text-right transition-colors duration-200 hover:border-faint hover:bg-surface"
+          className="group flex-1 rounded-md border border-line px-4 py-3 text-right transition-colors duration-200 hover:bg-shell"
         >
-          <span className="text-[11px] uppercase tracking-[0.14em] text-faint">
+          <span className="text-[11.5px] uppercase tracking-[0.08em] text-faint">
             Next
           </span>
-          <span className="mt-1 block text-[15px] font-medium text-ink">
+          <span className="mt-0.5 flex items-center justify-end gap-1.5 text-[14.5px] font-medium text-ink">
             {next.label}
+            <IconArrow className="h-3.5 w-3.5 text-faint transition-transform duration-200 group-hover:translate-x-0.5" />
           </span>
-        </a>
+        </Link>
       ) : (
         <span className="flex-1" />
       )}
     </nav>
-  );
-}
-
-export function Article({ children }: { children: ReactNode }) {
-  return (
-    <main className="mx-auto max-w-3xl px-5 py-14 sm:px-8 sm:py-20">
-      <article className="space-y-10">{children}</article>
-    </main>
   );
 }

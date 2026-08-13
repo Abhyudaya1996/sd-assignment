@@ -1,214 +1,245 @@
 import Link from "next/link";
 import { PARTS } from "@/lib/nav";
 import Reveal from "@/components/Reveal";
+import {
+  PART_ICONS,
+  IconArrow,
+  IconMail,
+  IconPhone,
+  IconLinkedIn,
+  IconTarget,
+} from "@/components/icons";
 
 export default function Home() {
   return (
     <main>
-      {/* ---------- hero ---------- */}
-      <section className="border-b border-line">
-        <div className="mx-auto max-w-5xl px-5 py-20 sm:px-8 sm:py-28">
-          <p
-            className="rise text-[11px] font-medium uppercase tracking-[0.18em] text-accent"
-            style={{ animationDelay: "0ms" }}
-          >
-            Product Manager — Sportsdunia (SD Live)
+      {/* ================= hero: the problem ================= */}
+      <section className="mx-auto w-full max-w-[780px] px-5 pb-4 pt-14 sm:px-10 sm:pt-20">
+        <p
+          className="rise text-[12px] font-semibold uppercase tracking-[0.1em] text-faint"
+          style={{ animationDelay: "0ms" }}
+        >
+          Product Manager assignment, Sportsdunia (SD Live)
+        </p>
+
+        <h1
+          className="rise mt-4 text-[2.4rem] font-bold leading-[1.12] tracking-[-0.025em] text-ink sm:text-[3.1rem]"
+          style={{ animationDelay: "70ms" }}
+        >
+          A live scores app is easy to open on a match day. The problem is every
+          other day.
+        </h1>
+
+        <div
+          className="rise doc mt-6 text-[17px] leading-[1.7]"
+          style={{ animationDelay: "140ms" }}
+        >
+          <p>
+            Match days bring people in on their own. Tournaments bring them in by
+            the hundred thousand. Neither is the hard part. The hard part is
+            whether a user who installed during a tournament is still opening the
+            app thirty days later, on a Tuesday, when their team is not playing.
           </p>
-
-          <h1
-            className="rise mt-5 max-w-3xl font-serif text-[2.5rem] leading-[1.1] tracking-tight text-ink sm:text-[3.4rem]"
-            style={{ animationDelay: "80ms" }}
-          >
-            Abhyudaya Singh
-          </h1>
-
-          <p
-            className="rise mt-6 max-w-2xl text-[1.15rem] leading-relaxed text-body sm:text-[1.25rem]"
-            style={{ animationDelay: "160ms" }}
-          >
-            Product Manager with 4+ years building consumer fintech products —
-            owning strategy end to end, from discovery and GTM through
-            experimentation and funnel work.
+          <p>
+            That is the gap this submission works on. Every one of the five parts
+            below is answered against the same stated objective, and where my
+            answer departs from what a framework or a score suggests, I have said
+            so rather than quietly picking the convenient number.
           </p>
+        </div>
 
-          <p
-            className="rise mt-5 max-w-2xl text-[15.5px] leading-relaxed text-muted"
-            style={{ animationDelay: "240ms" }}
-          >
-            This site presents my written submission for the SD Live Product
-            Manager assignment — five parts, in the order they were set. It
-            exists because the answers run long, and a founder should be able to
-            jump straight to the part he wants to push on rather than scroll
-            through a document to find it.
-          </p>
-
-          <div
-            className="rise mt-9 flex flex-wrap items-center gap-3"
-            style={{ animationDelay: "320ms" }}
-          >
-            <Link
-              href="/prioritisation"
-              className="rounded-lg bg-ink px-5 py-2.5 text-[14.5px] font-medium text-white transition-all duration-200 hover:bg-accent hover:shadow-[0_8px_20px_-8px_rgba(29,78,216,0.6)]"
-            >
-              Start with Part A →
-            </Link>
-            <a
-              href="mailto:singh.abhyudaya1996@gmail.com"
-              className="rounded-lg border border-line px-5 py-2.5 text-[14.5px] font-medium text-ink transition-colors duration-200 hover:border-faint hover:bg-surface"
-            >
-              Get in touch
-            </a>
+        <div
+          className="rise mt-7 flex items-start gap-3 rounded-lg border border-line bg-block p-5"
+          style={{ animationDelay: "210ms" }}
+        >
+          <IconTarget className="mt-0.5 h-[18px] w-[18px] shrink-0 text-accent" />
+          <div>
+            <p className="text-[11.5px] font-semibold uppercase tracking-[0.08em] text-accent">
+              The goal everything here is measured against
+            </p>
+            <p className="mt-1.5 text-[15.5px] leading-relaxed text-ink">
+              Increase engagement, measured primarily by{" "}
+              <strong>D30 retention</strong>, then <strong>match-day DAU</strong>
+              , then <strong>MAU</strong>, in that order.
+            </p>
           </div>
+        </div>
+
+        <div
+          className="rise mt-7 flex flex-wrap items-center gap-2.5"
+          style={{ animationDelay: "280ms" }}
+        >
+          <Link
+            href="/prioritisation"
+            className="group flex items-center gap-2 rounded-md bg-ink px-4 py-2.5 text-[14.5px] font-medium text-white transition-colors duration-200 hover:bg-accent"
+          >
+            Prioritisation
+            <IconArrow className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" />
+          </Link>
+          <a
+            href="#about"
+            className="rounded-md border border-line px-4 py-2.5 text-[14.5px] font-medium text-ink transition-colors duration-200 hover:bg-shell"
+          >
+            Get in touch
+          </a>
         </div>
       </section>
 
-      {/* ---------- the five parts ---------- */}
-      <section className="mx-auto max-w-5xl px-5 py-16 sm:px-8 sm:py-20">
+      {/* ================= the five parts ================= */}
+      <section className="mx-auto w-full max-w-[780px] px-5 py-14 sm:px-10 sm:py-16">
         <Reveal>
-          <h2 className="font-serif text-[1.6rem] tracking-tight text-ink">
+          <h2 className="text-[12px] font-semibold uppercase tracking-[0.1em] text-faint">
             The submission
           </h2>
-          <p className="mt-2 max-w-2xl text-[15.5px] leading-relaxed text-muted">
-            Every part is anchored to the same stated objective: increase
-            engagement, measured primarily by D30 retention, then match-day DAU,
-            then MAU — in that order.
+          <p className="mt-2 text-[15px] leading-relaxed text-muted">
+            Five parts, in the order they were set. Each one opens with the
+            problem and my answer, then the working behind it.
           </p>
         </Reveal>
 
-        <div className="mt-8 grid gap-px overflow-hidden rounded-xl border border-line bg-line sm:grid-cols-2">
-          {PARTS.map((item, i) => (
-            <Reveal key={item.href} delay={i * 60}>
-              <Link
-                href={item.href}
-                className="group flex h-full flex-col bg-white p-6 transition-colors duration-200 hover:bg-surface"
-              >
-                <span className="text-[11px] font-medium uppercase tracking-[0.16em] text-faint transition-colors group-hover:text-accent">
-                  {item.part}
-                </span>
-                <span className="mt-2 font-serif text-[1.3rem] leading-snug tracking-tight text-ink">
-                  {item.label}
-                </span>
-                <span className="mt-2 text-[14.5px] leading-relaxed text-muted">
-                  {item.blurb}
-                </span>
-                <span className="mt-4 text-[13.5px] font-medium text-accent opacity-0 transition-opacity duration-200 group-hover:opacity-100">
-                  Read →
-                </span>
-              </Link>
-            </Reveal>
-          ))}
+        <div className="mt-6 divide-y divide-line border-y border-line">
+          {PARTS.map((item, i) => {
+            const Icon = PART_ICONS[item.href];
+            return (
+              <Reveal key={item.href} delay={i * 45}>
+                <Link
+                  href={item.href}
+                  className="group flex items-start gap-4 py-4 transition-colors duration-150 hover:bg-shell sm:px-2"
+                >
+                  <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-md border border-line bg-white text-muted transition-colors duration-200 group-hover:border-faint group-hover:text-ink">
+                    <Icon className="h-[18px] w-[18px]" />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="flex items-baseline gap-2">
+                      <span className="text-[15.5px] font-semibold tracking-[-0.01em] text-ink">
+                        {item.label}
+                      </span>
+                      <span className="text-[11.5px] uppercase tracking-[0.08em] text-faint">
+                        {item.part}
+                      </span>
+                    </span>
+                    <span className="mt-1 block text-[14.5px] leading-relaxed text-muted">
+                      {item.blurb}
+                    </span>
+                  </span>
+                  <IconArrow className="mt-3 h-4 w-4 shrink-0 text-line transition-all duration-200 group-hover:translate-x-0.5 group-hover:text-muted" />
+                </Link>
+              </Reveal>
+            );
+          })}
         </div>
       </section>
 
-      {/* ---------- about ---------- */}
-      <section className="border-t border-line bg-surface">
-        <div className="mx-auto max-w-5xl px-5 py-16 sm:px-8 sm:py-20">
+      {/* ================= about me ================= */}
+      <section
+        id="about"
+        className="scroll-mt-20 border-t border-line bg-shell"
+      >
+        <div className="mx-auto w-full max-w-[780px] px-5 py-14 sm:px-10 sm:py-16">
           <Reveal>
-            <h2 className="font-serif text-[1.6rem] tracking-tight text-ink">
-              About the candidate
+            <h2 className="text-[12px] font-semibold uppercase tracking-[0.1em] text-faint">
+              About me
             </h2>
+            <h3 className="mt-2 text-[1.9rem] font-bold leading-tight tracking-[-0.02em] text-ink">
+              Abhyudaya Singh
+            </h3>
+            <p className="mt-1.5 text-[15px] text-muted">
+              Product Manager, consumer fintech. Gurugram, Haryana.
+            </p>
           </Reveal>
 
-          <div className="mt-8 grid gap-10 lg:grid-cols-[1.4fr_1fr]">
-            <Reveal>
-              <div className="prose-doc text-[15.5px]">
-                <p>
-                  I&apos;m an Assistant Manager — Product Management at
-                  CashKaro (BankKaro) in Gurugram, where I own end-to-end
-                  product strategy for Great.Cards, a credit card discovery
-                  platform: discovery, GTM, roadmap, experimentation and funnel
-                  optimisation.
-                </p>
-                <p>
-                  I built India&apos;s first spend-based credit card
-                  recommendation engine — mapping user spend to card rewards and
-                  eligibility rules — which drove a 25% increase in applications
-                  and 66L+ in revenue across a four-month pilot with zero
-                  marketing spend. I also built Agent BankKaro, a B2B2C platform
-                  that onboarded 2,000+ offline agents and doubled lead
-                  conversion from 6% to 12%.
-                </p>
-                <p>
-                  Day to day that means the same work this role describes:
-                  owning a roadmap, writing specs engineers can build from,
-                  defining event tracking and funnels, running experiments, and
-                  leading a six-person cross-functional team on a weekly
-                  reporting cadence. I&apos;ve owned API integrations with SBI
-                  and Axis end to end, including failure handling and status
-                  tracking — real-time, high-stakes flows where reliability is
-                  the product.
-                </p>
-                <p>
-                  I should be straight about the one gap: my domain has been
-                  fintech, not sports tech. What I&apos;d bring instead is
-                  experience with event-driven products where latency, data
-                  accuracy and trust decide whether users come back — and a
-                  habit of building working prototypes myself rather than
-                  waiting for capacity.
-                </p>
-              </div>
-            </Reveal>
+          <Reveal delay={60}>
+            <div className="doc mt-6">
+              <p>
+                I am an Assistant Manager, Product Management at CashKaro
+                (BankKaro), where I own end to end product strategy for
+                Great.Cards, a credit card discovery platform. That covers
+                discovery, GTM, roadmap, experimentation and funnel
+                optimisation.
+              </p>
+              <p>
+                I built India&apos;s first spend based credit card recommendation
+                engine, mapping user spend to card rewards and eligibility rules.
+                It drove a 25% increase in applications and 66L+ in revenue
+                across a four month pilot with zero marketing spend. I also built
+                Agent BankKaro, a B2B2C platform that onboarded 2,000+ offline
+                agents and took lead conversion from 6% to 12%.
+              </p>
+              <p>
+                Day to day the work looks like what this role describes: owning a
+                roadmap, writing specs engineers can build from, defining event
+                tracking and funnels, running experiments, and leading a six
+                person cross functional team on a weekly reporting cadence. I
+                owned the SBI and Axis API integrations end to end, including
+                status tracking and failure handling, which is the kind of real
+                time flow where reliability is the product rather than a feature
+                of it.
+              </p>
+              <p>
+                I should be straight about the one gap. My domain has been
+                fintech, not sports tech. What I bring instead is experience with
+                event driven products where latency, data accuracy and trust
+                decide whether someone comes back, and a habit of building
+                working prototypes myself rather than waiting for capacity.
+              </p>
+            </div>
+          </Reveal>
 
-            <Reveal delay={80}>
-              <dl className="space-y-5 rounded-xl border border-line bg-white p-6 text-[14.5px]">
-                <div>
-                  <dt className="text-[11px] font-medium uppercase tracking-[0.14em] text-faint">
-                    Current
+          <Reveal delay={110}>
+            <div className="mt-8 flex flex-wrap gap-2.5">
+              <a
+                href="mailto:singh.abhyudaya1996@gmail.com"
+                className="flex items-center gap-2 rounded-md bg-ink px-4 py-2.5 text-[14px] font-medium text-white transition-colors duration-200 hover:bg-accent"
+              >
+                <IconMail className="h-4 w-4" />
+                singh.abhyudaya1996@gmail.com
+              </a>
+              <a
+                href="tel:+918299207828"
+                className="flex items-center gap-2 rounded-md border border-line bg-white px-4 py-2.5 text-[14px] font-medium text-ink transition-colors duration-200 hover:border-faint"
+              >
+                <IconPhone className="h-4 w-4 text-muted" />
+                +91 82992 07828
+              </a>
+              <a
+                href="https://linkedin.com/in/abhyudayasinghpm"
+                target="_blank"
+                rel="noreferrer"
+                className="flex items-center gap-2 rounded-md border border-line bg-white px-4 py-2.5 text-[14px] font-medium text-ink transition-colors duration-200 hover:border-faint"
+              >
+                <IconLinkedIn className="h-4 w-4 text-muted" />
+                LinkedIn
+              </a>
+            </div>
+          </Reveal>
+
+          <Reveal delay={150}>
+            <dl className="mt-8 grid gap-px overflow-hidden rounded-lg border border-line bg-line sm:grid-cols-3">
+              {[
+                {
+                  k: "Experience",
+                  v: "4+ years in product management, consumer facing",
+                },
+                {
+                  k: "Analytics and tools",
+                  v: "Mixpanel, CleverTap, SQL, Power Query, Figma, Jira",
+                },
+                {
+                  k: "Domain",
+                  v: "Credit eligibility, decisioning, bank API integration, B2B2C",
+                },
+              ].map((item) => (
+                <div key={item.k} className="bg-white px-4 py-4">
+                  <dt className="text-[11.5px] font-semibold uppercase tracking-[0.08em] text-faint">
+                    {item.k}
                   </dt>
-                  <dd className="mt-1.5 text-ink">
-                    Assistant Manager, Product Management
-                    <span className="block text-muted">
-                      CashKaro (BankKaro) · Aug 2022 – present
-                    </span>
+                  <dd className="mt-1.5 text-[14px] leading-relaxed text-body">
+                    {item.v}
                   </dd>
                 </div>
-                <div>
-                  <dt className="text-[11px] font-medium uppercase tracking-[0.14em] text-faint">
-                    Experience
-                  </dt>
-                  <dd className="mt-1.5 text-body">
-                    4+ years in product management, consumer-facing
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-[11px] font-medium uppercase tracking-[0.14em] text-faint">
-                    Location
-                  </dt>
-                  <dd className="mt-1.5 text-body">Gurugram, Haryana</dd>
-                </div>
-                <div>
-                  <dt className="text-[11px] font-medium uppercase tracking-[0.14em] text-faint">
-                    Analytics &amp; tools
-                  </dt>
-                  <dd className="mt-1.5 text-body">
-                    Mixpanel, CleverTap, SQL, Power Query, Figma, Jira
-                  </dd>
-                </div>
-                <div>
-                  <dt className="text-[11px] font-medium uppercase tracking-[0.14em] text-faint">
-                    Contact
-                  </dt>
-                  <dd className="mt-1.5">
-                    <a
-                      href="mailto:singh.abhyudaya1996@gmail.com"
-                      className="text-accent transition-opacity hover:opacity-70"
-                    >
-                      singh.abhyudaya1996@gmail.com
-                    </a>
-                    <span className="block text-muted">+91 82992 07828</span>
-                    <a
-                      href="https://linkedin.com/in/abhyudayasinghpm"
-                      target="_blank"
-                      rel="noreferrer"
-                      className="mt-1 block text-accent transition-opacity hover:opacity-70"
-                    >
-                      linkedin.com/in/abhyudayasinghpm
-                    </a>
-                  </dd>
-                </div>
-              </dl>
-            </Reveal>
-          </div>
+              ))}
+            </dl>
+          </Reveal>
         </div>
       </section>
     </main>

@@ -1,25 +1,29 @@
 @import "tailwindcss";
 
 @theme {
-  --color-ink: #0f172a;
-  --color-body: #334155;
-  --color-muted: #64748b;
-  --color-faint: #94a3b8;
-  --color-line: #e2e8f0;
-  --color-line-soft: #eef2f6;
-  --color-surface: #f8fafc;
-  --color-accent: #1d4ed8;
-  --color-accent-soft: #eff4ff;
-  --color-flag: #b45309;
-  --color-flag-soft: #fffbeb;
+  /* Notion-ish neutrals */
+  --color-ink: #37352f;
+  --color-body: #4b4a45;
+  --color-muted: #787774;
+  --color-faint: #9b9a97;
+  --color-line: #e9e9e7;
+  --color-line-soft: #f1f0ee;
+  --color-shell: #fbfbfa;
+  --color-block: #f7f6f3;
 
-  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-serif: var(--font-serif-display), ui-serif, Georgia, serif;
+  --color-accent: #2383e2;
+  --color-accent-soft: #f0f6fd;
+  --color-flag: #b06f27;
+  --color-flag-soft: #fbf3eb;
+  --color-good: #2f7a55;
+  --color-good-soft: #eef7f2;
+
+  --font-sans: var(--font-inter), ui-sans-serif, -apple-system, "Segoe UI", sans-serif;
 }
 
 html {
   scroll-behavior: smooth;
-  scroll-padding-top: 6rem;
+  scroll-padding-top: 5rem;
   -webkit-text-size-adjust: 100%;
 }
 
@@ -28,15 +32,14 @@ body {
   color: var(--color-body);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
-  text-rendering: optimizeLegibility;
 }
 
-/* ---- motion: restrained, load + scroll reveal ---- */
+/* ---------- motion ---------- */
 
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(14px);
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
@@ -44,65 +47,64 @@ body {
   }
 }
 
+/* fill-mode both, so the resting state is always visible even if the
+   animation is interrupted. Content never depends on JS to become readable. */
 .rise {
-  animation: rise 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
-.reveal {
-  opacity: 0;
-  transform: translateY(16px);
-  transition:
-    opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-  will-change: opacity, transform;
-}
-
-.reveal[data-visible="true"] {
-  opacity: 1;
-  transform: none;
+  animation: rise 0.5s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .rise,
-  .reveal {
+  .rise {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
-    transition: none !important;
   }
 }
 
-/* ---- long-form typography ---- */
+/* ---------- long form text ---------- */
 
-.prose-doc {
-  font-size: 1.0625rem;
-  line-height: 1.75;
+.doc {
+  font-size: 16px;
+  line-height: 1.72;
   color: var(--color-body);
 }
 
-.prose-doc p + p {
-  margin-top: 1rem;
+.doc p + p {
+  margin-top: 0.9rem;
 }
 
-.prose-doc strong {
+.doc strong {
   color: var(--color-ink);
   font-weight: 600;
 }
 
-.prose-doc em {
-  color: var(--color-muted);
+.doc code {
+  background: var(--color-block);
+  border-radius: 3px;
+  padding: 0.12em 0.36em;
+  font-size: 0.88em;
+  color: #a33a52;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
-/* keep wide tables from breaking the page on small screens */
 .table-scroll {
   overflow-x: auto;
   -webkit-overflow-scrolling: touch;
 }
 
 ::selection {
-  background: #dbeafe;
+  background: #d3e5f7;
   color: var(--color-ink);
+}
+
+/* thin scrollbars inside table containers */
+.table-scroll::-webkit-scrollbar {
+  height: 8px;
+}
+.table-scroll::-webkit-scrollbar-thumb {
+  background: #dcdcda;
+  border-radius: 99px;
 }

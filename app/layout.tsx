@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
-import { Inter, Source_Serif_4 } from "next/font/google";
+import { Inter } from "next/font/google";
 import "./globals.css";
-import Nav from "@/components/Nav";
+import Sidebar from "@/components/Sidebar";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -9,48 +9,36 @@ const inter = Inter({
   display: "swap",
 });
 
-const serif = Source_Serif_4({
-  subsets: ["latin"],
-  variable: "--font-serif-display",
-  display: "swap",
-});
-
 export const metadata: Metadata = {
-  title: "Abhyudaya Singh — Product Manager Assignment | SD Live",
+  title: "Abhyudaya Singh | SD Live Product Manager assignment",
   description:
-    "Written submission for the Product Manager role at Sportsdunia (SD Live): prioritisation, a condensed PRD, a retention diagnosis, a competitor teardown, and sports-domain judgement.",
+    "Written submission for the Product Manager role at Sportsdunia (SD Live): prioritisation, a condensed PRD, a retention diagnosis, a competitor teardown, and sports domain judgement.",
 };
 
 export default function RootLayout({
   children,
 }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${serif.variable}`}>
-      <head>
-        {/* If JS never runs, the scroll-reveal wrappers must not hide the content. */}
-        <noscript>
-          <style>{`.reveal{opacity:1!important;transform:none!important}`}</style>
-        </noscript>
-      </head>
+    <html lang="en" className={inter.variable}>
       <body className="min-h-screen antialiased">
-        <Nav />
-        {children}
-        <footer className="border-t border-line bg-surface">
-          <div className="mx-auto flex max-w-6xl flex-col gap-2 px-5 py-10 text-[13px] text-muted sm:flex-row sm:items-center sm:justify-between sm:px-8">
-            <p>
-              Abhyudaya Singh — written submission for the Product Manager role
-              at Sportsdunia (SD Live).
-            </p>
-            <p className="text-faint">
+        <Sidebar />
+        <div className="lg:pl-[248px]">
+          {children}
+          <footer className="border-t border-line">
+            <div className="mx-auto flex w-full max-w-[780px] flex-col gap-1.5 px-5 py-8 text-[13px] text-faint sm:flex-row sm:items-center sm:justify-between sm:px-10">
+              <p>
+                Abhyudaya Singh, written submission for the Product Manager role
+                at Sportsdunia (SD Live).
+              </p>
               <a
                 href="mailto:singh.abhyudaya1996@gmail.com"
                 className="transition-colors hover:text-accent"
               >
                 singh.abhyudaya1996@gmail.com
               </a>
-            </p>
-          </div>
-        </footer>
+            </div>
+          </footer>
+        </div>
       </body>
     </html>
   );
