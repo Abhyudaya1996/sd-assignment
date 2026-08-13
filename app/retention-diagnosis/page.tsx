@@ -212,34 +212,86 @@ export default function Page() {
         </List>
       </Section>
 
-      <Section n="3." title="Two experiments">
-        <Sub>1. Activation nudge A/B for tournament-acquired users</Sub>
+      <Section n="3." title="Two experiments, and an honest constraint on both">
+        <Callout tone="flag" label="Run the power calculation before designing the test">
+          <p>
+            The Play Store lists SD Live in the 10,000 to 50,000 cumulative
+            install band. A single tournament cohort is a fraction of that. To
+            detect a 3 to 5 percentage point retention difference on a roughly
+            20% baseline, you need somewhere around 3,000 users per arm at
+            conventional power. That is not available here, and possibly not
+            available in total.
+          </p>
+          <p>
+            So a clean 50/50 A/B test on a small effect would produce a result
+            that looks like an answer and is not one. I would rather say that up
+            front than run it and report noise as a finding.
+          </p>
+        </Callout>
+
         <p>
-          At signup, test onboarding that prompts new users to follow a favourite
-          team or player immediately, against standard onboarding. Measure the D7
-          and D10 retention difference. This directly tests whether personalising
-          the moment of acquisition converts event tourists into returning users,
-          which turns the H1 diagnosis into something actionable rather than just
-          an explanation.
+          That does not mean not experimenting. It means changing what counts as
+          evidence:
+        </p>
+        <List>
+          <li>
+            <strong>Only chase large effects.</strong> A 15 to 20 point swing is
+            detectable at this scale. A 3 point one is not. So test changes big
+            enough to matter, not copy tweaks.
+          </li>
+          <li>
+            <strong>Use sequential and pre and post cohort comparison</strong>{" "}
+            rather than splitting an already small cohort in half. Ship to
+            everyone in the next tournament and compare against the last one,
+            accepting that the comparison is dirtier and saying so.
+          </li>
+          <li>
+            <strong>Add qualitative evidence deliberately.</strong> At a few
+            thousand users, twenty conversations with people who installed during
+            the tournament and never came back will teach more than an
+            underpowered test. That is not a consolation prize, it is the right
+            instrument for the sample size.
+          </li>
+        </List>
+
+        <Sub>1. Activation nudge for tournament-acquired users</Sub>
+        <p>
+          At signup, prompt new users to follow a favourite team or player
+          immediately, against the standard onboarding. This directly tests
+          whether personalising the moment of acquisition converts event tourists
+          into returning users, which turns the H1 diagnosis into something
+          actionable rather than just an explanation.
+        </p>
+        <p>
+          Given the sample constraint, I would run this as a full ship at the
+          start of the next tournament with a pre and post cohort read on D7 and
+          D10, not a split test, and I would only act on a large movement.
         </p>
 
         <Sub>2. Post-tournament win-back campaign</Sub>
         <p>
-          For tournament-acquired users, A/B test a targeted re-engagement push at
-          day 5 to 7 after the tournament ends, using wrap-up content and the
+          For tournament-acquired users, send a targeted re-engagement push at day
+          5 to 7 after the tournament ends, using wrap-up content and the
           user&apos;s next fixture, against a holdout. Measure D10 to D14
           retention recovery. This tests whether the drop-off is fixable with
           quiet period engagement tactics, or whether it is a harder acquisition
           quality problem that re-engagement cannot reach.
+        </p>
+        <p>
+          This one can stay a holdout design, because the effect being tested is
+          large and immediate. Either a meaningful share of a dead cohort comes
+          back within days or it does not, and that is visible without fine
+          resolution.
         </p>
       </Section>
 
       <Section n="4." title="Decision rule">
         <Callout label="On the thresholds below">
           <p>
-            These are illustrative. In practice I would agree the actual
-            significance bar in advance, based on a power calculation against real
-            cohort size, rather than picking a round number.
+            The bars are set deliberately high, because at this sample size a
+            small movement cannot be distinguished from noise. I would rather
+            miss a real 3 point gain than act on a fake one, and I would agree
+            these bars with whoever owns the numbers before running anything.
           </p>
         </Callout>
 
@@ -252,13 +304,16 @@ export default function Page() {
             retaining well below the organic baseline, say under half, then move
             acquisition spend away from those channels even though it lowers raw
             install and DAU numbers. The stated objective is D30 retention first,
-            not top-line installs.
+            not top-line installs. This one needs no experiment at all, only the
+            data pull in section 2, which is why I would do it first.
           </li>
           <li>
-            <strong>If the activation nudge shows a lift</strong> that is
-            pre-agreed and statistically significant on D7 and D10, say 3 to 5
-            percentage points, then ship it permanently as the default onboarding
-            for all future high volume acquisition events.
+            <strong>If the activation nudge shows a large movement</strong> on D7
+            and D10 against the previous tournament cohort, on the order of 10
+            points or more, then ship it permanently as the default onboarding.
+            If it moves by less than that, treat it as unproven rather than as a
+            failure, and keep it if the qualitative signal supports it, since a
+            small real effect and no effect look the same at this scale.
           </li>
           <li>
             <strong>If the win-back campaign recovers a meaningful share</strong>{" "}
@@ -267,13 +322,23 @@ export default function Page() {
             standing playbook tied to every major tournament&apos;s end date.
           </li>
           <li>
-            <strong>If neither experiment moves the needle</strong>, treat the gap
-            as structural. Tournament driven users are simply worth less over
-            their lifetime, closer to H3 or event-only interest, so adjust CAC
-            targets and channel spend accordingly rather than chasing a retention
-            parity that may not be achievable for that type of user.
+            <strong>If neither moves the needle</strong>, treat the gap as
+            structural. Tournament driven users are simply worth less over their
+            lifetime, closer to H3 or event-only interest, so adjust CAC targets
+            and channel spend accordingly rather than chasing a retention parity
+            that may not be achievable for that type of user.
           </li>
         </List>
+
+        <Callout tone="accent" label="The decision this actually leads to">
+          <p>
+            Note where the weight sits. Three of the four rules above turn on
+            acquisition spend and cohort quality rather than on a product change.
+            At this stage of the app that is the honest conclusion: the
+            tournament retention gap is mostly bought, not built, and the
+            cheapest fix is to stop buying it.
+          </p>
+        </Callout>
       </Section>
 
       <PageNav

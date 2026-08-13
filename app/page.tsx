@@ -35,8 +35,8 @@ export default function Home() {
           style={{ animationDelay: "140ms" }}
         >
           <p>
-            Match days bring people in on their own. Tournaments bring them in by
-            the hundred thousand. Neither is the hard part. The hard part is
+            Match days bring people in on their own. A big tournament brings a
+            wave of installs with them. Neither is the hard part. The hard part is
             whether a user who installed during a tournament is still opening the
             app thirty days later, on a Tuesday, when their team is not playing.
           </p>

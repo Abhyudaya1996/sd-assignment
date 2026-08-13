@@ -76,23 +76,41 @@ export default function Page() {
 
       <DetailStart note="Scoring method, the full table, a sensitivity check on the inputs, and the reasoning behind each pick." />
 
-      <Section title="An assumption I am stating up front">
+      <Section title="What I know about the size of the base, and what I do not">
         <p>
-          Based on publicly reported coverage, I understand Sportsdunia raised
-          around $1M in a pre-seed round backed by angel investors, earmarked for
-          product development, AI integration, and the mobile app launch. At that
-          stage and cheque size I am working with a base of roughly{" "}
-          <strong>600K monthly active users</strong> rather than a mature scale.
-          That number is an assumption, not internal data, and I would replace it
-          with the real figure in my first week. I have used the same 600K base
-          for every reach estimate below, so the numbers are at least consistent
-          with each other.
+          The one number I can verify is public. The Play Store lists SD Live at{" "}
+          <strong>10K+ downloads</strong>, rated 4.7 across 297 reviews. Google
+          publishes installs in bands, so that means somewhere between 10,000 and
+          50,000 cumulative installs.
         </p>
+        <p>
+          I do not know the monthly active base, and no third party does either.
+          Rather than invent a number and build on it, I have written every reach
+          estimate below as a share of MAU, called <strong>M</strong>. That turns
+          out to matter far less than it sounds, for a reason worth stating
+          plainly.
+        </p>
+
+        <Callout tone="accent" label="Why not knowing M does not stop me ranking">
+          <p>
+            Reach enters RICE linearly. If every item&apos;s reach is expressed
+            as a share of the same base, the base cancels out of the ordering.
+            The ranking below is <strong>identical</strong> whether M is 2,500 or
+            600,000.
+          </p>
+          <p>
+            What the absolute number does change is not the order of the list. It
+            is what can actually be measured once something ships. That is a real
+            constraint at this scale and I have carried it into Parts B and C
+            rather than leaving it here.
+          </p>
+        </Callout>
 
         <Callout label="Method">
           <p>
             RICE = (Reach × Impact × Confidence) / Effort. Reach is users touched
-            per quarter. Confidence as a percentage. Effort in person months.
+            per quarter, written as a share of M. Confidence as a percentage.
+            Effort in person months.
           </p>
         </Callout>
 
@@ -129,123 +147,123 @@ export default function Page() {
                 <strong>6.</strong> Faster app-resume performance
               </>,
               <>
-                540,000
+                0.90M
                 <span className="block text-[11.5px] text-faint">
-                  90% of MAU
+                  universal
                 </span>
               </>,
               "2",
               "70%",
               "2",
-              <strong key="s">378,000</strong>,
+              <strong key="s">0.630M</strong>,
             ],
             [
               <>
                 <strong>2.</strong> Match Timeline Preview
               </>,
               <>
-                360,000
+                0.60M
                 <span className="block text-[11.5px] text-faint">
-                  60%, score-list browsers
+                  score-list browsers
                 </span>
               </>,
               "1",
               "70%",
               "1",
-              <strong key="s">252,000</strong>,
+              <strong key="s">0.420M</strong>,
             ],
             [
               <>
                 <strong>1.</strong> Live Feed
               </>,
               <>
-                420,000
+                0.70M
                 <span className="block text-[11.5px] text-faint">
-                  70%, match-day users
+                  match-day users
                 </span>
               </>,
               "2",
               "80%",
               "3",
-              <strong key="s">224,000</strong>,
+              <strong key="s">0.373M</strong>,
             ],
             [
               <>
                 <strong>3.</strong> Notification quiet hours and relevance
               </>,
               <>
-                240,000
+                0.40M
                 <span className="block text-[11.5px] text-faint">
-                  40%, notification opt-ins
+                  notification opt-ins
                 </span>
               </>,
               "2",
               "60%",
               "1.5",
-              <strong key="s">192,000</strong>,
+              <strong key="s">0.320M</strong>,
             ],
             [
               <>
                 <strong>5.</strong> Expanded cricket player statistics
               </>,
               <>
-                150,000
+                0.25M
                 <span className="block text-[11.5px] text-faint">
-                  25%, cricket power users
+                  cricket power users
                 </span>
               </>,
               "0.5",
               "50%",
               "1.5",
-              "25,000",
+              "0.042M",
             ],
             [
               <>
                 <strong>7.</strong> AI match-prediction module
               </>,
               <>
-                180,000
+                0.30M
                 <span className="block text-[11.5px] text-faint">
-                  30%, live-match users
+                  live-match users
                 </span>
               </>,
               "1",
               "40%",
               "3",
-              "24,000",
+              "0.040M",
             ],
             [
               <>
                 <strong>4.</strong> Portuguese localisation pilot
               </>,
               <>
-                50,000
+                0.08M
                 <span className="block text-[11.5px] text-faint">
-                  new-market pilot size
+                  new-market pilot
                 </span>
               </>,
               "1",
               "40%",
               "2",
-              "10,000",
+              "0.016M",
             ],
             [
               <>
                 <strong>8.</strong> Ad-free subscription tier
               </>,
               <>
-                50,000
+                0.08M
                 <span className="block text-[11.5px] text-faint">
-                  est. paywall-engaging users
+                  est. paywall-engaging
                 </span>
               </>,
               "0.5",
               "50%",
               "2.5",
-              "5,000",
+              "0.008M",
             ],
           ]}
-          caption="Sorted by score. This order is not my recommendation. The next two sections explain why."
+          caption="Sorted by score. Multiply the last column by whatever M turns out to be. At M = 10,000 the top item scores 6,300. At M = 600,000 it scores 378,000. The order does not move either way. This order is also not my recommendation, and the next two sections explain why."
         />
       </Section>
 
@@ -256,12 +274,12 @@ export default function Page() {
           that than present the table as an answer.
         </p>
         <p>
-          Every number above is mine, not measured. Reach comes off an MAU figure
-          I have assumed. Impact comes off a scale I wrote myself. Confidence is a
-          guess dressed up as a percentage, because I have no internal data, so
-          every one of those percentages represents the same thing: I do not
-          know. And Effort is the one input that is not mine to give at all. It
-          belongs to the engineers, and I have not met them.
+          Every number above is mine, not measured. The reach shares are my
+          estimates of who each item touches. Impact comes off a scale I wrote
+          myself. Confidence is a guess dressed up as a percentage, because I
+          have no internal data, so every one of those percentages represents the
+          same thing: I do not know. And Effort is the one input that is not mine
+          to give at all. It belongs to the engineers, and I have not met them.
         </p>
         <p>That matters because of how little it takes to reorder the list.</p>
 
@@ -274,7 +292,7 @@ export default function Page() {
               </>,
               "By my own scale, creating a new reason to open the app is a 3. Live Feed is the only item here that adds one. The other seven improve something that already exists.",
               <>
-                224,000 to <strong>336,000</strong>
+                0.373M to <strong>0.560M</strong>
                 <span className="block text-[12.5px] text-faint">
                   moves to 2nd
                 </span>
@@ -286,7 +304,7 @@ export default function Page() {
               </>,
               "It needs cross-match updates, throttling on busy moments, a way to retract a wrong incident, catch-up after going offline, and country-level filtering. All of which I spec in Part B.",
               <>
-                224,000 to <strong>112,000</strong>
+                0.373M to <strong>0.187M</strong>
                 <span className="block text-[12.5px] text-faint">
                   falls to 4th
                 </span>
@@ -298,7 +316,7 @@ export default function Page() {
               </>,
               "If resume speed is not actually a problem today, which nobody has measured.",
               <>
-                378,000 to <strong>189,000</strong>
+                0.630M to <strong>0.315M</strong>
                 <span className="block text-[12.5px] text-faint">
                   falls from 1st to 4th
                 </span>
@@ -310,13 +328,26 @@ export default function Page() {
               </>,
               "No more arbitrary than 60% was.",
               <>
-                192,000 to <strong>256,000</strong>
+                0.320M to <strong>0.427M</strong>
                 <span className="block text-[12.5px] text-faint">
                   moves to 2nd
                 </span>
               </>,
             ],
+            [
+              <>
+                MAU base <strong>600,000 to 2,500</strong>
+              </>,
+              "The base I do not know, and the one I would most obviously have got wrong.",
+              <>
+                <strong>No change</strong>
+                <span className="block text-[12.5px] text-faint">
+                  order is identical
+                </span>
+              </>,
+            ],
           ]}
+          caption="The last row is the point of writing the table in terms of M. The input I am least sure about is the one that cannot change the answer. The inputs I am most confident in, Impact and Effort, are the ones that flip it."
         />
 
         <p>
@@ -494,10 +525,16 @@ export default function Page() {
         <p>
           Lowest score on the list, and the reasoning holds without the score. It
           is a monetisation feature in a quarter where the brief ranks retention
-          and engagement above monetisation. The pre-seed money was raised for
-          product, AI, and the app launch, not for extending runway through user
-          facing monetisation, so deprioritising it now matches how the round
-          itself was scoped rather than just my preference.
+          and engagement above monetisation.
+        </p>
+        <p>
+          The scale point makes it clearer still. With the app in the 10,000 to
+          50,000 cumulative install band, the addressable population for a paid
+          ad-free tier is small enough that even a strong conversion rate returns
+          very little, while the build cost is 2.5 person months and the
+          engineering time is the genuinely scarce resource. A subscription tier
+          is something you launch once there is a base worth converting. Building
+          the base is this quarter&apos;s job.
         </p>
         <Callout label="Revisit trigger">
           <p>
@@ -507,25 +544,40 @@ export default function Page() {
         </Callout>
       </Section>
 
-      <Section title="One thing that is not on this list">
+      <Section title="Two things that are not on this list">
         <p>
-          The strongest D30 lever I can see is not in the backlog:{" "}
-          <strong>
-            asking a new user to pick a favourite team or player during their
-            first run.
-          </strong>
+          I am not substituting either of these for one of my three, because the
+          exercise is to choose from the eight given. But the main risk of any
+          scoring exercise is that it makes the list feel complete, and I do not
+          think this one is.
+        </p>
+
+        <Sub>1. The web to app funnel</Sub>
+        <p>
+          The brief says Sportsdunia also runs a web and content ecosystem that
+          feeds users into the app. The job description names web to app and
+          ecosystem journeys as a core responsibility, and web to app conversion
+          as a tracked KPI. Meanwhile the app itself sits in the 10,000 to 50,000
+          cumulative install band.
         </p>
         <p>
-          Everything above serves users who already have a reason to be here.
-          Following a team is what creates the reason. It turns a generic scores
-          app into one that has something to tell you. Part C proposes exactly
-          this as an experiment, and Part E concludes that personalisation is the
-          bridge that brings both cricket and football fans back on quiet days.
+          So the established audience is on the web and the app is the newer
+          surface. Every item on this backlog competes for attention{" "}
+          <strong>inside</strong> the app, among people who already found it.
+          None of them addresses the larger group who are already reading
+          Sportsdunia content and have not installed anything. At this stage that
+          funnel is likely to move the objective harder than any in-app feature
+          on the list, and it is the one lever the backlog does not touch.
         </p>
+
+        <Sub>2. First run team selection</Sub>
         <p>
-          I am not substituting it for one of my three, because the exercise is to
-          choose from the eight given. But the main risk of any scoring exercise
-          is that it makes the list feel complete, and I do not think this one is.
+          Everything on the list serves users who already have a reason to be
+          here. Following a team is what creates the reason. It turns a generic
+          scores app into one that has something to tell you. Part C proposes
+          exactly this as an experiment, and Part E concludes that personalisation
+          is the bridge that brings both cricket and football fans back on quiet
+          days.
         </p>
       </Section>
 

@@ -53,9 +53,14 @@ export default function Page() {
           straight into the match centre.
         </p>
         <p>
-          <strong>The tradeoff is staleness against infrastructure cost.</strong>{" "}
-          I would take the middle path: push-triggered refresh for major events
-          only, wickets, goals and milestones, rather than every ball.
+          <strong>
+            The tradeoff is staleness against engineering time, not server cost.
+          </strong>{" "}
+          At the app&apos;s current size the fan-out bill is a rounding error, so
+          the real constraints are two platform specific builds to maintain and
+          the refresh minimums the OS imposes. I would take the middle path:
+          push-triggered refresh for major events only, wickets, goals and
+          milestones, rather than every ball.
         </p>
       </Answer>
 
@@ -122,23 +127,46 @@ export default function Page() {
         </p>
         <p>
           Push-triggered refresh stays closer to real time, but it means every
-          scoring event has to fan out an update to every active widget instance.
-          At an assumed 600K MAU, consistent with the Part A sizing, that is real
-          backend cost on top of the existing live fan-out, not a trivial
-          addition.
+          scoring event has to fan out an update to every active widget instance,
+          on top of the existing live fan-out.
+        </p>
+
+        <Callout tone="flag" label="Where I would have got this wrong">
+          <p>
+            The obvious way to write this tradeoff is as a server cost problem.
+            At SD Live&apos;s current size that argument does not hold. The Play
+            Store lists the app in the 10,000 to 50,000 cumulative install band,
+            so widget fan-out is a rounding error against the WebSocket traffic
+            already being served. Claiming infrastructure cost as the blocker
+            would be borrowing a constraint from a company at a different stage.
+          </p>
+        </Callout>
+
+        <p>
+          The real tradeoff at this stage is different, and there are two parts
+          to it. The first is <strong>engineering time</strong>, which is the
+          genuinely scarce resource: a widget is two platform specific builds,
+          Android and WidgetKit, that share almost no code with the app and add a
+          permanent surface to maintain. The second is{" "}
+          <strong>staleness the OS imposes on you</strong>. Android background
+          refresh minimums mean a widget can show a wrong score for a quarter of
+          an hour, and a live score product displaying a stale number on the home
+          screen damages trust more than showing nothing at all.
         </p>
 
         <Callout tone="accent" label="The honest choice">
           <p>
-            Accept some staleness for near-zero cost, or pay for near-real-time
-            widgets at meaningfully higher infrastructure load. Worth weighing
-            carefully against a pre-seed budget rather than assuming it away.
+            Accept OS-paced refresh and risk visible staleness, or drive updates
+            by push and pay for it in engineering time now and in server cost
+            later, once the base is large enough for that cost to be real.
           </p>
           <p>
             I would start with push-triggered updates for{" "}
             <strong>major events only</strong>, wickets, goals and milestones,
-            rather than every ball. That is the middle ground that keeps the
-            widget useful without matching full in-app cost.
+            rather than every ball. That keeps the widget trustworthy at the
+            moments users check it, keeps the build small, and does not commit to
+            fan-out economics that only start to bite at a size the app has not
+            reached yet.
           </p>
         </Callout>
       </Section>

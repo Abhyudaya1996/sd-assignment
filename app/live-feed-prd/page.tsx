@@ -605,19 +605,39 @@ export default function Page() {
 
       {/* ---------- 10 ---------- */}
       <Section n="10." title="Rollout and rollback (added for this brief)">
+        <Callout tone="flag" label="Why this is not a 5% ring">
+          <p>
+            A percentage rollout does two different jobs: it limits blast radius,
+            and it produces a measurable holdout. At SD Live&apos;s current size,
+            the Play Store lists the app in the 10,000 to 50,000 cumulative
+            install band, a 5% ring during a single match window is a few dozen
+            sessions. That is enough to catch a crash and nowhere near enough to
+            read an engagement metric.
+          </p>
+          <p>
+            So I would size the phases for blast radius only, and be explicit
+            that the learning comes from the full-population comparison in Phase
+            2 rather than from Phase 1.
+          </p>
+        </Callout>
+
         <List>
           <li>
-            <strong>Phase 1.</strong> Internal dogfood plus limited beta at 5% of
-            India match-day DAU, cricket only, during a multi-match window such
-            as an IPL group stage or a period with several simultaneous domestic
+            <strong>Phase 1, safety only.</strong> Internal dogfood plus a
+            limited beta, cricket only, during a multi-match window such as an
+            IPL group stage or a period with several simultaneous domestic
             fixtures. Deliberately not a bilateral series, because those usually
             have one match live at a time and cannot test the thing Live Feed
-            exists to do.
+            exists to do. Success here is defined as no crashes, correct deep
+            links and correct corrections. Not as a DAU number, which this sample
+            cannot produce.
           </li>
           <li>
-            <strong>Phase 2.</strong> Full India rollout for cricket. Football
-            incidents added once Phase 1 confirms latency and correction handling
-            hold up.
+            <strong>Phase 2, the measurement phase.</strong> Full India rollout
+            for cricket, read against the equivalent pre-launch period rather
+            than against a holdout, since holding out a meaningful slice of a
+            small base costs more information than it buys. Football incidents
+            added once Phase 1 confirms latency and correction handling hold up.
           </li>
           <li>
             <strong>Phase 3.</strong> Brazil market football coverage.
