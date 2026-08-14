@@ -28,12 +28,12 @@ function toGrid(v: number) {
 }
 
 /**
- * Rivals close roughly a third of the gap to their ceiling each time, so a lot
- * resolves in a handful of exchanges instead of sixty single-increment clicks.
+ * Rivals close most of the gap to their ceiling each time, so a lot resolves in
+ * about four exchanges. Slower than this and bidding feels like it never ends.
  */
 function rivalCounter(youBid: number, ceiling: number) {
   const gap = ceiling - youBid;
-  const jump = Math.max(bidIncrement(youBid), toGrid(gap * 0.35));
+  const jump = Math.max(bidIncrement(youBid), toGrid(gap * 0.6));
   return Math.min(ceiling, toGrid(youBid + jump));
 }
 
@@ -85,6 +85,17 @@ export default function AuctionDemo() {
 
   const canBid = blocks.length === 0 && outcome === "live";
 
+  const winNowPrice = +(
+    rivalCeiling(player) + bidIncrement(rivalCeiling(player))
+  ).toFixed(2);
+  const slotsAfterWin = LEAGUE_RULES.squadSize - squad.length - 1;
+  const canWinNow =
+    outcome === "live" &&
+    squad.length < LEAGUE_RULES.squadSize &&
+    roleCount[player.role] < LEAGUE_RULES.maxPerRole &&
+    (franchiseCount[player.team] ?? 0) < LEAGUE_RULES.maxPerFranchise &&
+    winNowPrice <= remaining - slotsAfterWin * 0.5;
+
   function nextPlayer(from: number) {
     const n = from + 1;
     if (n >= AUCTION_POOL.length) return;
@@ -114,6 +125,19 @@ export default function AuctionDemo() {
     const counter = rivalCounter(yourBid, ceiling);
     setBid(counter);
     setRival(counter);
+  }
+
+  /** Proxy bid: commit to whatever it takes, resolved in one step. */
+  function winNow() {
+    const price = +(rivalCeiling(player) + bidIncrement(rivalCeiling(player))).toFixed(2);
+    setSquad((s) => [...s, { ...player, paid: price }]);
+    setLog((l) => [
+      `Won ${player.name} for ${price.toFixed(2)} Cr. The league paid ${player.leaguePaid} Cr.`,
+      ...l,
+    ]);
+    setBid(price);
+    setRival(null);
+    setOutcome("won");
   }
 
   function pass() {
@@ -197,7 +221,9 @@ export default function AuctionDemo() {
             <div className="mt-4 flex flex-wrap items-end gap-x-8 gap-y-3">
               <div>
                 <p className="text-[10.5px] font-semibold uppercase tracking-[0.08em] text-faint">
-                  {rival !== null ? "Rival bid" : "Opening at"}
+                  {rival !== null
+                    ? "Another owner has bid"
+                    : "Opening at base price"}
                 </p>
                 <p className="mt-0.5 text-[2rem] font-bold leading-none tabular-nums text-ink">
                   {bid.toFixed(2)}
@@ -260,6 +286,14 @@ export default function AuctionDemo() {
                     className="rounded-md bg-ink px-4 py-2.5 text-[14px] font-medium text-white transition-colors hover:bg-accent disabled:cursor-not-allowed disabled:opacity-35"
                   >
                     Bid {(bid + bidIncrement(bid)).toFixed(2)} Cr
+                  </button>
+                  <button
+                    onClick={winNow}
+                    disabled={!canWinNow}
+                    title="Commit to the winning price in one step"
+                    className="rounded-md border border-ink px-4 py-2.5 text-[14px] font-medium text-ink transition-colors hover:bg-block disabled:cursor-not-allowed disabled:opacity-35"
+                  >
+                    Win it now, {winNowPrice.toFixed(2)} Cr
                   </button>
                   <button
                     onClick={pass}
