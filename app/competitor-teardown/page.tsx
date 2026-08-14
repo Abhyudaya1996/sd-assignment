@@ -11,6 +11,7 @@ import {
   Section,
   Table,
 } from "@/components/ui";
+import GlanceCost from "@/components/GlanceCost";
 import { NAV } from "@/lib/nav";
 
 const meta = NAV.find((n) => n.href === "/competitor-teardown")!;
@@ -137,6 +138,8 @@ export default function Page() {
           commute, the desk, the mid-task glance, where opening a whole app is
           not worth it but knowing the score is.
         </p>
+
+        <GlanceCost />
         <p>
           It also works passively. Every glance at the home screen, even with no
           intention of checking cricket, keeps the brand present and lowers the

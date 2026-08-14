@@ -12,6 +12,7 @@ import {
   Sub,
   Table,
 } from "@/components/ui";
+import RevenueModel from "@/components/RevenueModel";
 import { NAV } from "@/lib/nav";
 
 const meta = NAV.find((n) => n.href === "/live-feed-prd")!;
@@ -373,6 +374,73 @@ export default function Page() {
             ],
           ]}
         />
+      </Section>
+
+      {/* ---------- 5 ---------- */}
+      <Section n="5." title="Revenue potential">
+        <p>
+          Programmatic advertising is the current revenue source, so a new
+          surface is new inventory. That is a real second-order benefit and it
+          belongs in the document. It is also the number most likely to be
+          quietly inflated to help a feature get approved, so the model below is
+          fully editable rather than asserted. Change any assumption and the
+          answer changes in front of you.
+        </p>
+
+        <RevenueModel />
+
+        <Callout tone="flag" label="Read the model honestly">
+          <p>
+            At the app&apos;s current size the answer is a few thousand rupees a
+            month. That is not a rounding error in the argument, it{" "}
+            <strong>is</strong> the argument.{" "}
+            <strong>
+              Live Feed cannot be justified on advertising revenue and I am not
+              going to pretend otherwise.
+            </strong>{" "}
+            It is a retention feature. The inventory is a byproduct.
+          </p>
+          <p>
+            What the model does show is where the curve turns. The same
+            assumptions at a few hundred thousand monthly actives put this in
+            lakhs per year, because impressions scale with users while the build
+            cost is paid once. So the honest framing is: build it for D30, and
+            the surface compounds into something worth counting later.
+          </p>
+        </Callout>
+
+        <Sub>5.1 The guardrail on monetising this surface</Sub>
+        <p>
+          Ad slots per feed screen is set to 1 in the model and I would hold it
+          there for v1. The feed is being introduced specifically to give users a
+          reason to open the app on a day they otherwise would not. Loading it
+          with inventory attacks the exact behaviour the feature exists to
+          create, and the revenue at stake is small enough that the trade is
+          obviously bad.
+        </p>
+        <p>
+          Concretely: I would treat any drop in the goal metric that correlates
+          with an increase in ad density as a reason to reduce density, not as a
+          reason to accept the drop. That decision is easier to make now, while
+          the revenue is visibly negligible, than in two years when it is not.
+        </p>
+
+        <Sub>5.2 What this does not model</Sub>
+        <List>
+          <li>
+            Sponsorship or branded modules, which the job description names as a
+            monetisation route and which price on audience rather than
+            impressions
+          </li>
+          <li>
+            Any lift in match-centre impressions caused by the feed driving users
+            deeper, which would show up in existing inventory rather than new
+          </li>
+          <li>
+            The cost side. Engineering time is the real spend here and it is not
+            recovered by this revenue at current scale
+          </li>
+        </List>
       </Section>
 
       {/* ---------- 8 ---------- */}
