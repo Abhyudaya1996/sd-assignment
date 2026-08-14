@@ -17,7 +17,7 @@ import { NAV } from "@/lib/nav";
 const meta = NAV.find((n) => n.href === "/retention-diagnosis")!;
 
 export const metadata: Metadata = {
-  title: "Part C, Retention Diagnosis | Abhyudaya Singh",
+  title: "Retention Diagnosis | Abhyudaya Singh",
   description:
     "Installs up, match-day DAU as a share of MAU down, tournament cohorts retaining worse: hypotheses, data, experiments and a decision rule.",
 };
@@ -53,7 +53,6 @@ export default function Page() {
     <Article>
       <PartHeader
         href="/retention-diagnosis"
-        part="Part C"
         title="Diagnosis case"
         brief={meta.brief}
       />

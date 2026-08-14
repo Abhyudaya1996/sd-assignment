@@ -1,7 +1,6 @@
 export type NavItem = {
   href: string;
   label: string;
-  part: string;
   blurb: string;
   brief: string;
 };
@@ -10,14 +9,12 @@ export const NAV: NavItem[] = [
   {
     href: "/",
     label: "Overview",
-    part: "",
     blurb: "The problem this submission works on.",
     brief: "",
   },
   {
     href: "/prioritisation",
     label: "Prioritisation",
-    part: "Part A",
     blurb:
       "Eight items, one quarter. Which three ship, which one does not, and why the scores did not decide it.",
     brief:
@@ -26,16 +23,14 @@ export const NAV: NavItem[] = [
   {
     href: "/live-feed-prd",
     label: "Live Feed PRD",
-    part: "Part B",
     blurb:
-      "A condensed PRD for cross-match Live Feed, written in the PRD template I use day to day.",
+      "A condensed PRD for a cross-match live feed: scope, flows, acceptance criteria, analytics and rollout.",
     brief:
       "Choose ONE: Live Feed, or Notification quiet hours and relevance controls. Write a condensed PRD covering problem and evidence, goal metric and one guardrail metric, non-goals, primary user flow, at least 5 states or edge cases, India vs Brazil implications, 5 analytics events with key properties, 3 testable acceptance criteria, and a rollout plan including a rollback trigger.",
   },
   {
     href: "/retention-diagnosis",
     label: "Retention Diagnosis",
-    part: "Part C",
     blurb:
       "Installs up, match-day DAU as a share of MAU down, tournament cohorts retaining worse. One likely cause.",
     brief:
@@ -44,21 +39,19 @@ export const NAV: NavItem[] = [
   {
     href: "/competitor-teardown",
     label: "Competitor Teardown",
-    part: "Part D",
     blurb:
       "Cricbuzz's home screen widget: why it works, how to adapt it, and what it would cost us to run.",
     brief:
       "Pick ONE competitor. Identify one specific mechanic they use for engagement or retention, not just good UI. Explain the behavioural reason it works. Propose an adapted version for SD Live, and name one real tradeoff such as cost, latency, data dependency or notification fatigue. Max 1 page.",
   },
   {
-    href: "/domain-judgement",
-    label: "Domain Judgement",
-    part: "Part E",
+    href: "/notification-strategy",
+    label: "Notification Strategy",
     blurb:
-      "Alert density by format and stakes, and what earns a return visit when nothing is live.",
+      "Who gets told what, on which day, and in what words. Built as a working model rather than prose.",
     brief:
       "How would your notification strategy differ for a T20 match vs a Test match, and for a football league match vs a knockout final? A cricket fan and a football fan both open the app on a day with no live match for their sport. What, specifically, keeps each of them coming back?",
   },
 ];
 
-export const PARTS = NAV.filter((n) => n.part !== "");
+export const PARTS = NAV.filter((n) => n.href !== "/");

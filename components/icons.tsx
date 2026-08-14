@@ -51,11 +51,11 @@ export function IconTeardown(p: P) {
   );
 }
 
-export function IconJudgement(p: P) {
+export function IconBell(p: P) {
   return (
     <svg viewBox="0 0 24 24" {...base} {...p}>
-      <circle cx="8" cy="12" r="5" />
-      <circle cx="16" cy="12" r="5" />
+      <path d="M18 8.8a6 6 0 1 0-12 0c0 5.2-2 6.7-2 6.7h16s-2-1.5-2-6.7Z" />
+      <path d="M13.7 19a2 2 0 0 1-3.4 0" />
     </svg>
   );
 }
@@ -149,5 +149,5 @@ export const PART_ICONS: Record<string, (p: P) => React.ReactElement> = {
   "/live-feed-prd": IconDoc,
   "/retention-diagnosis": IconDiagnose,
   "/competitor-teardown": IconTeardown,
-  "/domain-judgement": IconJudgement,
+  "/notification-strategy": IconBell,
 };

@@ -1,0 +1,202 @@
+import type { Metadata } from "next";
+import {
+  Answer,
+  Article,
+  Callout,
+  DetailStart,
+  List,
+  PageNav,
+  PartHeader,
+  Problem,
+  Section,
+  Table,
+} from "@/components/ui";
+import NotificationExplorer from "@/components/NotificationExplorer";
+import { NAV } from "@/lib/nav";
+
+const meta = NAV.find((n) => n.href === "/notification-strategy")!;
+
+export const metadata: Metadata = {
+  title: "Notification Strategy | Abhyudaya Singh",
+  description:
+    "How alert density changes by match format and stakes, modelled as three user cohorts across their first thirty days, with the actual copy.",
+};
+
+export default function Page() {
+  return (
+    <Article>
+      <PartHeader
+        href="/notification-strategy"
+        title="Notification strategy"
+        brief={meta.brief}
+      />
+
+      <Problem>
+        <p>
+          A notification strategy that treats every match the same is wrong twice
+          over. It spams a user through a five day Test and under-serves them
+          through a knockout final. And on the days when nothing is live at all,
+          which is most days for most fans, the app has no natural reason to
+          speak at all. Both problems are the same question: what is worth
+          interrupting someone for, and in whose judgement.
+        </p>
+      </Problem>
+
+      <Answer>
+        <p>
+          <strong>
+            Alert density scales to how long a match lasts and how much it
+            matters, never to how many events occur in it.
+          </strong>{" "}
+          A T20 gets wickets, milestones and the closing overs. A Test gets the
+          shape of the day, one alert per session break. A league match gets the
+          user&apos;s own club only. A final earns wider reach, but only from
+          people who agreed to that separately.
+        </p>
+        <p>
+          <strong>
+            On days with nothing live, the follow is what makes contact
+            legitimate.
+          </strong>{" "}
+          A squad announcement, a transfer rumour or an injury is a real reason to
+          reach someone who follows that team. For a user who follows nobody,
+          none of those notifications can exist, which is why the follow prompt
+          matters more than any individual alert.
+        </p>
+      </Answer>
+
+      <DetailStart note="The model below is the answer in working form. Pick a cohort, then step through what they receive across thirty days, and why each one is allowed to interrupt." />
+
+      <Section title="Three cohorts, thirty days, actual copy">
+        <p>
+          Rules written as prose hide the thing that actually decides whether a
+          notification strategy works, which is what the user reads on a lock
+          screen at 23:40. So this is modelled rather than described. Each cohort
+          runs through several match contexts across the month: a tournament, a
+          Test, a league season, a final, and long stretches with nothing on.
+        </p>
+
+        <NotificationExplorer />
+
+        <Callout tone="accent" label="The part worth clicking through">
+          <p>
+            Look at the silent days, and at day 2 in the first cohort where two
+            matches were live and we sent nothing. Most notification strategies
+            are written as a list of what to send. The decisions that protect
+            retention are almost all decisions not to send, and they are invisible
+            in a document that only lists triggers.
+          </p>
+        </Callout>
+      </Section>
+
+      <Section title="The rules underneath the model">
+        <Table
+          head={["Context", "What fires", "What does not", "Why"]}
+          rows={[
+            [
+              <strong key="a">T20</strong>,
+              "Wickets, fifties and hundreds, the closing-overs chase moment",
+              "Boundaries, the toss, over-by-over updates",
+              "Three to four hours and high urgency, but a single innings can hold fourteen boundaries. Alert on all of them and the user mutes us inside one match.",
+            ],
+            [
+              <strong key="b">Test match</strong>,
+              "Session breaks, day close summary, centuries, five-wicket hauls, follow-on and declaration calls",
+              "Individual wickets, individual sessions of slow play",
+              "Five days, and almost nothing in a given over is urgent. Users want the shape of the day. Alerting per wicket across five days is roughly forty notifications.",
+            ],
+            [
+              <strong key="c">Football league match</strong>,
+              "Goals, red cards and full time, for the user's own club only",
+              "Other clubs, shots, corners, half time",
+              "One fixture among thirty-eight. Low individual stakes, high frequency, and many of them fall on weeknights, which is why quiet hours matter most here.",
+            ],
+            [
+              <strong key="d">Knockout final</strong>,
+              "All key events for followers of both clubs. For everyone else, one opt-in ask before kick-off and one result after",
+              "Anything that overrides an existing quiet-hours or per-team setting",
+              "A final is culturally bigger than a fixture and justifies reaching lapsed and neutral users. It does not justify ignoring what they already told us.",
+            ],
+          ]}
+        />
+
+        <Callout tone="flag" label="The line I would not cross">
+          <p>
+            The obvious growth move for a big final is to override quiet hours,
+            because one night of reach looks great on a dashboard. It is the
+            wrong trade. A product that quietly ignores a user&apos;s
+            notification settings wins that night and loses the permission
+            permanently, and notification permission is the only channel that
+            reaches someone who has not opened the app. Wider reach for a final
+            goes through a separate category the user explicitly opted into, or
+            it does not happen.
+          </p>
+        </Callout>
+      </Section>
+
+      <Section title="What brings each fan back on a day with nothing live">
+        <p>
+          The two sports fail differently, and that changes what has to be built.
+        </p>
+
+        <Table
+          head={["", "Cricket fan", "Football fan"]}
+          rows={[
+            [
+              <strong key="a">The gap</strong>,
+              "Total. When a tournament ends there can be weeks with nothing at all.",
+              "Rarely total. Some league somewhere is usually running, and the transfer window fills the rest.",
+            ],
+            [
+              <strong key="b">What earns a return</strong>,
+              <>
+                <List>
+                  <li>IPL auction and squad news</li>
+                  <li>Transfers and contract updates</li>
+                  <li>Ranji and county scores for the deeper fan</li>
+                  <li>On this day, and archive moments</li>
+                  <li>Fantasy team prep</li>
+                  <li>Build-up to the next series</li>
+                </List>
+              </>,
+              <>
+                <List>
+                  <li>Transfer rumours and deadline day</li>
+                  <li>Tables moving in other live leagues</li>
+                  <li>Fixture list releases</li>
+                  <li>Injury and suspension news</li>
+                  <li>Ratings and highlights from midweek games</li>
+                </List>
+              </>,
+            ],
+            [
+              <strong key="c">What this implies</strong>,
+              "Cricket needs manufactured reasons to return, which means editorial and archive content have to be treated as a retention surface, not as filler.",
+              "Football mostly needs surfacing, not manufacturing. The content already exists, it just has to reach the right follower.",
+            ],
+          ]}
+        />
+
+        <Callout tone="accent" label="The common thread">
+          <p>
+            Every single quiet-day notification in the model above depends on the
+            user having followed something. A squad announcement is only
+            interesting if it is your team. An injury only matters if it is your
+            player. Without a follow there is nothing legitimate to send, which
+            is why the first cohort in the model receives eight notifications in
+            thirty days and most of them are asking for a follow.
+          </p>
+          <p>
+            That is the same conclusion the prioritisation reaches from the other
+            direction, and it is why following should never be scoped as a
+            match-day feature.
+          </p>
+        </Callout>
+      </Section>
+
+      <PageNav
+        prev={{ href: "/competitor-teardown", label: "Competitor Teardown" }}
+      />
+    </Article>
+  );
+}

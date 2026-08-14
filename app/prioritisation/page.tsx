@@ -18,7 +18,7 @@ import { NAV } from "@/lib/nav";
 const meta = NAV.find((n) => n.href === "/prioritisation")!;
 
 export const metadata: Metadata = {
-  title: "Part A, Prioritisation | Abhyudaya Singh",
+  title: "Prioritisation | Abhyudaya Singh",
   description:
     "Scoring the SD Live backlog, stress testing the scores, and the three items I would ship next quarter.",
 };
@@ -28,7 +28,6 @@ export default function Page() {
     <Article>
       <PartHeader
         href="/prioritisation"
-        part="Part A"
         title="Prioritisation"
         brief={meta.brief}
       />
@@ -46,20 +45,28 @@ export default function Page() {
       <Answer
         points={[
           <>
-            <strong>Notification quiet hours and relevance controls.</strong> The
-            only item that works on a day with no live match, and the cheapest
-            way to be wrong at 1.5 person months.
+            <strong>Notification quiet hours and relevance controls.</strong>{" "}
+            Give users control over which alerts they get and when, so the app
+            stops waking them at 2am for a match they do not care about. This is
+            first because notifications are the only thing that reaches out to a
+            user who has not opened the app, and because it is the one item on
+            the list that still does something useful on a day when nothing is
+            live.
           </>,
           <>
-            <strong>Live Feed.</strong> The only item that creates a new reason
-            to open the app rather than improving an existing one. Scope it hard
-            or the estimate is fiction.
+            <strong>Live Feed.</strong> A single feed of what is happening across
+            every live match, instead of the action being locked inside one match
+            page at a time. It is the only item here that gives someone a new
+            reason to open the app, rather than making an existing visit slightly
+            better.
           </>,
           <>
-            <strong>Faster app-resume, measured before it is built.</strong> It
-            scores highest, but on an assumption nobody has checked. One week of
-            instrumentation decides whether it is the best item here or a non
-            issue.
+            <strong>Faster app-resume, but measure it first.</strong> How quickly
+            the app shows the current score when you switch back to it. This
+            scores highest of all eight, but only because I assumed resume is slow
+            today, and nobody has checked. One week of measurement tells us
+            whether this is the most valuable item on the list or not a problem at
+            all.
           </>,
         ]}
       >
@@ -101,7 +108,7 @@ export default function Page() {
           <p>
             What the absolute number does change is not the order of the list. It
             is what can actually be measured once something ships. That is a real
-            constraint at this scale and I have carried it into Parts B and C
+            constraint at this scale and I have carried it into the PRD and the diagnosis case
             rather than leaving it here.
           </p>
         </Callout>
@@ -302,7 +309,7 @@ export default function Page() {
               <>
                 Live Feed Effort <strong>3 to 6</strong>
               </>,
-              "It needs cross-match updates, throttling on busy moments, a way to retract a wrong incident, catch-up after going offline, and country-level filtering. All of which I spec in Part B.",
+              "It needs cross-match updates, throttling on busy moments, a way to retract a wrong incident, catch-up after going offline, and country-level filtering. All of which I spec in the Live Feed PRD.",
               <>
                 0.373M to <strong>0.187M</strong>
                 <span className="block text-[12.5px] text-faint">
@@ -425,7 +432,7 @@ export default function Page() {
             <>
               It becomes a shallow substitute for the match centre instead of a
               way into it, so people skim the feed and stop going deep. That is
-              the guardrail I set in Part B.
+              the guardrail I set in the Live Feed PRD.
             </>
           }
         >
@@ -439,12 +446,12 @@ export default function Page() {
           <p>
             It needs to be scoped hard or the three person month estimate is
             fiction. V1 should be cricket only, wickets and milestones only, with
-            no correction pipeline. Details in Part B.
+            no correction pipeline. Details in the Live Feed PRD.
           </p>
           <Callout tone="flag" label="A second risk worth naming honestly">
             <p>
               Live Feed is most valuable on days with several matches running at
-              once, which mostly means tournament days. Part C argues that
+              once, which mostly means tournament days. the diagnosis case argues that
               tournament acquired users are the worst retaining group we have. So
               this feature is strongest exactly where the audience is weakest.
               That does not kill it, but it does mean I would judge it on
@@ -574,8 +581,8 @@ export default function Page() {
         <p>
           Everything on the list serves users who already have a reason to be
           here. Following a team is what creates the reason. It turns a generic
-          scores app into one that has something to tell you. Part C proposes
-          exactly this as an experiment, and Part E concludes that personalisation
+          scores app into one that has something to tell you. The diagnosis case proposes
+          exactly this as an experiment, and the notification strategy concludes that personalisation
           is the bridge that brings both cricket and football fans back on quiet
           days.
         </p>

@@ -110,13 +110,8 @@ export default function Home() {
                     <Icon className="h-[18px] w-[18px]" />
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="flex items-baseline gap-2">
-                      <span className="text-[15.5px] font-semibold tracking-[-0.01em] text-ink">
-                        {item.label}
-                      </span>
-                      <span className="text-[11.5px] uppercase tracking-[0.08em] text-faint">
-                        {item.part}
-                      </span>
+                    <span className="text-[15.5px] font-semibold tracking-[-0.01em] text-ink">
+                      {item.label}
                     </span>
                     <span className="mt-1 block text-[14.5px] leading-relaxed text-muted">
                       {item.blurb}

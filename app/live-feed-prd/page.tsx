@@ -17,7 +17,7 @@ import { NAV } from "@/lib/nav";
 const meta = NAV.find((n) => n.href === "/live-feed-prd")!;
 
 export const metadata: Metadata = {
-  title: "Part B, Live Feed PRD | Abhyudaya Singh",
+  title: "Live Feed PRD | Abhyudaya Singh",
   description:
     "A condensed PRD for SD Live's cross-match Live Feed: problem, scope, flows, acceptance criteria, analytics, edge cases and rollout.",
 };
@@ -29,7 +29,6 @@ export default function Page() {
     <Article>
       <PartHeader
         href="/live-feed-prd"
-        part="Part B"
         title="Condensed PRD: Live Feed"
         brief={meta.brief}
       />
@@ -62,7 +61,7 @@ export default function Page() {
         </p>
       </Answer>
 
-      <DetailStart note="Written in the PRD template I use day to day, scoped down to what a condensed PRD needs. Section numbers follow that template, so the gaps are deliberate and explained." />
+      <DetailStart note="Scope, flows, acceptance criteria, instrumentation, edge cases and rollout." />
 
       <Callout tone="neutral" label="Document control">
         <div className="grid gap-x-8 gap-y-1 sm:grid-cols-2">
@@ -79,24 +78,6 @@ export default function Page() {
             <strong>Target release:</strong> Q1, phased
           </p>
         </div>
-      </Callout>
-
-      <Callout tone="flag" label="What I cut from my template, and why">
-        <p>
-          My working template runs to thirteen sections. Sections 4 to 7 cover
-          field level validation, business logic and formulas, backend data
-          mapping, and API contracts. Live Feed has no input fields, no
-          eligibility rules and no computed formulas, so filling those in would
-          be padding rather than rigour. Section 7 in particular belongs with the
-          data provider contract, which I would write against a real SLA rather
-          than invent. Sections 10, 12 and 13 are link and glossary sections that
-          need a live prototype and a real doc library to point at.
-        </p>
-        <p>
-          The brief asked for a condensed PRD. Keeping the structure and dropping
-          the sections with nothing real to say is the scoping call I would make
-          on the job.
-        </p>
       </Callout>
 
       {/* ---------- 1 ---------- */}
@@ -236,12 +217,12 @@ export default function Page() {
             [
               "Effort estimate of three person months",
               "Engineering",
-              "Not confirmed, see Part A",
+              "Not confirmed, see prioritisation",
             ],
           ]}
         />
 
-        <Sub>2.4 Market implications, India and Brazil (added for this brief)</Sub>
+        <Sub>2.4 Market implications, India and Brazil</Sub>
         <p>
           India is cricket primary with a large existing base across tier-1 (IPL)
           and tier-2 domestic coverage, so the feed will be cricket heavy by
@@ -252,7 +233,7 @@ export default function Page() {
         </p>
         <p>
           Portuguese localisation is only a pilot and is not committed this
-          quarter per Part A. Incident copy templates such as OUT, GOAL and
+          quarter per the prioritisation. Incident copy templates such as OUT, GOAL and
           REVIEW should still be built ready for translation now, to avoid rework
           later even if the translation itself does not ship.
         </p>
@@ -396,16 +377,10 @@ export default function Page() {
 
       {/* ---------- 8 ---------- */}
       <Section n="8." title="Analytics events">
-        <Callout tone="accent" label="On the tracking system">
-          <p>
-            My template writes this section against Journey Track, the in-house
-            session grain tracking table we use at BankKaro. SD Live does not
-            have that, so I have written it against the stack named in the job
-            description instead: <strong>GA4 with Mixpanel or Firebase</strong>.
-            The subsection that defines Journey Track table columns is dropped,
-            and the metric mapping does the same job here.
-          </p>
-        </Callout>
+        <p>
+          Specified against GA4 with Mixpanel or Firebase, matching the stack in
+          the job description.
+        </p>
 
         <Sub>8.1 Questions this feature must answer</Sub>
         <p>
@@ -604,45 +579,50 @@ export default function Page() {
       </Section>
 
       {/* ---------- 10 ---------- */}
-      <Section n="10." title="Rollout and rollback (added for this brief)">
-        <Callout tone="flag" label="Why this is not a 5% ring">
+      <Section n="10." title="Rollout and rollback">
+        <p>
+          Three phases, each answering a different question.
+        </p>
+
+        <Table
+          head={["Phase", "Who gets it", "Question it answers", "What we check"]}
+          rows={[
+            [
+              <strong key="a">1. Does it work?</strong>,
+              "The team, plus a small beta group. Cricket only.",
+              "Is it broken?",
+              "Nothing crashes. Every tap opens the right ball. A reversed decision, such as a wicket overturned on review, updates correctly.",
+            ],
+            [
+              <strong key="b">2. Do people use it?</strong>,
+              "Everyone in India. Cricket first, football added once phase 1 is clean.",
+              "Does it move match-day DAU without hurting the match centre?",
+              "The goal metric and the guardrail, compared against the same period before launch.",
+            ],
+            [
+              <strong key="c">3. Does it travel?</strong>,
+              "Brazil, football only.",
+              "Does it work in a market with different fixtures and a different data provider?",
+              "Latency and correction rate for the Brazil feed specifically.",
+            ],
+          ]}
+        />
+
+        <Callout label="Two things to get right about timing">
           <p>
-            A percentage rollout does two different jobs: it limits blast radius,
-            and it produces a measurable holdout. At SD Live&apos;s current size,
-            the Play Store lists the app in the 10,000 to 50,000 cumulative
-            install band, a 5% ring during a single match window is a few dozen
-            sessions. That is enough to catch a crash and nowhere near enough to
-            read an engagement metric.
+            <strong>Run phase 1 during a window with several matches live at
+            once</strong>, such as an IPL group stage. Not during a two-team
+            series. Those have one match on at a time, and the entire point of
+            this feature is showing you the matches you are not watching.
           </p>
           <p>
-            So I would size the phases for blast radius only, and be explicit
-            that the learning comes from the full-population comparison in Phase
-            2 rather than from Phase 1.
+            <strong>Do not read engagement numbers from phase 1.</strong> The app
+            is in the 10,000 to 50,000 install band, so a small beta group during
+            one match window is a few dozen sessions. That is enough to catch a
+            crash and nowhere near enough for a DAU number to mean anything. The
+            learning comes from phase 2.
           </p>
         </Callout>
-
-        <List>
-          <li>
-            <strong>Phase 1, safety only.</strong> Internal dogfood plus a
-            limited beta, cricket only, during a multi-match window such as an
-            IPL group stage or a period with several simultaneous domestic
-            fixtures. Deliberately not a bilateral series, because those usually
-            have one match live at a time and cannot test the thing Live Feed
-            exists to do. Success here is defined as no crashes, correct deep
-            links and correct corrections. Not as a DAU number, which this sample
-            cannot produce.
-          </li>
-          <li>
-            <strong>Phase 2, the measurement phase.</strong> Full India rollout
-            for cricket, read against the equivalent pre-launch period rather
-            than against a holdout, since holding out a meaningful slice of a
-            small base costs more information than it buys. Football incidents
-            added once Phase 1 confirms latency and correction handling hold up.
-          </li>
-          <li>
-            <strong>Phase 3.</strong> Brazil market football coverage.
-          </li>
-        </List>
 
         <Callout tone="flag" label="Rollback trigger">
           <p>
@@ -671,7 +651,7 @@ export default function Page() {
             ],
             [
               "2",
-              "Three person months is my estimate, not engineering's. Part A shows the ranking flips if it is closer to six.",
+              "Three person months is my estimate, not engineering's. The prioritisation shows the ranking flips if it is closer to six.",
               "Engineering",
               "Open",
             ],
@@ -689,9 +669,9 @@ export default function Page() {
             ],
             [
               "5",
-              "Feed value concentrates on tournament days, and Part C argues that cohort retains worst. Judge on returning users.",
+              "Feed value concentrates on tournament days, and the diagnosis case argues that cohort retains worst. Judge on returning users.",
               "Product",
-              "Noted, see Part A",
+              "Noted, see prioritisation",
             ],
           ]}
         />

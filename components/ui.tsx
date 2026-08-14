@@ -25,12 +25,10 @@ export function Article({ children }: { children: ReactNode }) {
 
 export function PartHeader({
   href,
-  part,
   title,
   brief,
 }: {
   href: string;
-  part: string;
   title: string;
   brief: string;
 }) {
@@ -38,10 +36,7 @@ export function PartHeader({
   return (
     <header className="rise">
       <Icon className="h-11 w-11 text-ink" strokeWidth={1.25} />
-      <p className="mt-5 text-[12px] font-semibold uppercase tracking-[0.1em] text-faint">
-        {part}
-      </p>
-      <h1 className="mt-2 text-[2.35rem] font-bold leading-[1.15] tracking-[-0.02em] text-ink sm:text-[2.75rem]">
+      <h1 className="mt-5 text-[2.35rem] font-bold leading-[1.15] tracking-[-0.02em] text-ink sm:text-[2.75rem]">
         {title}
       </h1>
       <details className="group mt-6 rounded-md border border-line bg-shell">

@@ -34,11 +34,6 @@ function NavList({ onNavigate }: { onNavigate?: () => void }) {
               }`}
             />
             <span className="truncate">{item.label}</span>
-            {item.part && (
-              <span className="ml-auto shrink-0 text-[11px] tabular-nums text-faint">
-                {item.part.replace("Part ", "")}
-              </span>
-            )}
           </Link>
         );
       })}
