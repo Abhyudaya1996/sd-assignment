@@ -3,8 +3,6 @@ import {
   Answer,
   Article,
   Callout,
-  DetailStart,
-  List,
   PageNav,
   PartHeader,
   Problem,
@@ -19,7 +17,7 @@ const meta = NAV.find((n) => n.href === "/competitor-teardown")!;
 export const metadata: Metadata = {
   title: "Competitor Teardown | Abhyudaya Singh",
   description:
-    "Cricbuzz's home screen live score widget: the behavioural reason it works, an adapted version for SD Live, and the real tradeoff.",
+    "Cricbuzz's Android home screen widget: verified on device, why it works, an adapted version for SD Live, and the real tradeoff.",
 };
 
 export default function Page() {
@@ -33,259 +31,110 @@ export default function Page() {
 
       <Problem>
         <p>
-          Every live scores app is fighting for the same thing: the glance. A
-          user wants to know the score, and the app that gets checked is the one
-          that makes checking cheapest. The category leader has already solved
-          this, and not with a feature inside the app.
+          Every live scores app competes for the same thing: the glance. The app
+          that gets checked is the one that makes checking cheapest, and the
+          category leader solved that outside the app entirely.
         </p>
       </Problem>
 
       <Answer>
         <p>
           <strong>
-            The mechanic is Cricbuzz&apos;s home screen widget, and it works
-            because it removes the decision to engage entirely.
-          </strong>
-        </p>
-        <p>
-          The score updates on the home screen with no unlock and no app open, so
-          checking costs nothing. Every incidental glance also keeps the brand
-          present, which lowers the effort for the next deliberate check. SD Live
-          should build the same thing, Android widget and iOS WidgetKit, tapping
-          straight through into the match centre.
-        </p>
-        <p>
-          <strong>
-            The tradeoff is staleness against engineering time, not server cost.
+            The mechanic is Cricbuzz&apos;s Android home screen widget. It works
+            because it removes the decision to open anything.
           </strong>{" "}
-          At the app&apos;s current size the fan-out bill is a rounding error, so
-          the real constraints are two platform specific builds to maintain and
-          the refresh minimums the OS imposes. Push-triggered refresh for major
-          events only, not every ball.
+          SD Live has no equivalent. I would build one, cricket only, refreshed
+          on major events rather than every ball.
+        </p>
+        <p>
+          <strong>The tradeoff is staleness against engineering time.</strong> At
+          this app&apos;s size the fan-out cost is negligible, so the real price
+          is a second surface to maintain and an OS refresh floor that can leave
+          a wrong score on someone&apos;s home screen.
         </p>
       </Answer>
 
-      <DetailStart />
-
-      {/* ---------- 1 ---------- */}
-      <Section n="1." title="At a glance">
+      <Callout tone="good" label="What I verified, and what I did not">
         <Table
-          head={["", "Detail"]}
+          head={["Claim", "Status"]}
           rows={[
             [
-              "Competitor",
-              "Cricbuzz. Category leader in Indian cricket scores.",
+              "Cricbuzz ships an Android home screen widget",
+              "Verified. Placed on device.",
             ],
             [
-              "Mechanic examined",
-              "Home screen live score widget, Android and iOS.",
+              "SD Live offers no home screen widget",
+              "Verified. Checked the Android widget picker.",
             ],
             [
-              "Category",
-              "Distribution and habit formation, not an in-app feature.",
+              "Android widgets refresh on an OS cycle or via push, with minimums",
+              "Documented platform behaviour, not a Cricbuzz-specific claim.",
             ],
             [
-              "What it costs them",
-              "Two platform specific builds, plus an update path for every scoring event.",
+              "The widget updates live without opening the app",
+              "Not claimed. I did not observe it loaded.",
             ],
-            [
-              "SD Live today",
-              "No home screen widget of this kind found in testing. Distinct from the live score widgets on the Sportsdunia web properties.",
-            ],
-            [
-              "Recommendation",
-              "Build it, scoped to major events only. Section 5.",
-            ],
+            ["iOS behaviour", "Out of scope. Android device only."],
           ]}
         />
-
-        <Callout tone="flag" label="Confidence note">
-          <p>
-            This draws on my general familiarity with Cricbuzz&apos;s product. I
-            would re-verify the mechanic is still live and unchanged by opening
-            the app myself before finalising, since competitor features shift and
-            citing something inaccurately in front of a founder who checks daily
-            would undercut the whole section.
-          </p>
-        </Callout>
-      </Section>
-
-      {/* ---------- 2 ---------- */}
-      <Section n="2." title="The mechanic">
         <p>
-          Not good UI. It is a distribution and engagement mechanic.
-          Cricbuzz&apos;s widget sits on the user&apos;s home screen and updates
-          the score of a followed match{" "}
-          <strong>without the user ever unlocking into the app.</strong>
+          The argument below rests only on the first three rows. I have scoped it
+          to Android rather than assert a cross-platform mechanic I cannot test.
         </p>
-        <List>
-          <li>
-            Lives outside the app, on the surface the user already looks at
-          </li>
-          <li>Updates without being opened</li>
-          <li>
-            Taps through into the match centre when the user does want depth
-          </li>
-          <li>Set up once, then runs forever</li>
-        </List>
-      </Section>
+      </Callout>
 
-      {/* ---------- 3 ---------- */}
-      <Section n="3." title="Why it works, behaviourally">
+      <Section title="Why it works">
         <p>
-          It drops the cost of checking a score to zero. No unlock, no app open,
-          no loading. That serves the partial attention moment directly: the
-          commute, the desk, the mid-task glance, where opening a whole app is
-          not worth it but knowing the score is.
+          It drops the cost of a score check to almost nothing, and that gap is
+          the whole mechanic.
         </p>
 
         <GlanceCost />
+
         <p>
-          It also works passively. Every glance at the home screen, even with no
-          intention of checking cricket, keeps the brand present and lowers the
-          effort needed for the next deliberate check.{" "}
+          That serves the partial attention moment: the commute, the desk, the
+          glance between tasks, where opening an app is not worth it but knowing
+          the score is. It also works passively. Every look at the home screen,
+          including the ones with no intent to check cricket, keeps the brand
+          present and lowers the effort for the next deliberate check.{" "}
           <strong>
             It is engagement that does not require the user to decide to engage.
           </strong>
         </p>
-        <Callout tone="accent" label="The strategic point">
-          <p>
-            A widget turns a user who checks scores into a user who is reminded
-            that scores exist. Those are different products. The first competes
-            on data quality and speed. The second competes on being already
-            there, which is a much harder position to attack.
-          </p>
-        </Callout>
       </Section>
 
-      {/* ---------- 4 ---------- */}
-      <Section n="4." title="Cricbuzz against SD Live today">
-        <Table
-          head={["Dimension", "Cricbuzz", "SD Live"]}
-          rows={[
-            [
-              "Home screen presence",
-              "Live updating widget",
-              "None found in testing",
-            ],
-            [
-              "Cost of a score check",
-              "Zero. Glance at a locked home screen",
-              "Unlock, open app, wait for load",
-            ],
-            [
-              "Passive brand exposure",
-              "Every time the phone is picked up",
-              "Only when the user chooses to open",
-            ],
-            [
-              "Follow and favourites",
-              "Yes, drives what the widget shows",
-              "Yes, and works without sign-in",
-            ],
-            [
-              "Depth once inside",
-              "Strong commentary and scorecards",
-              "Comparable. Ball-by-ball, timelines, momentum",
-            ],
-          ]}
-          caption="The gap is not depth. SD Live is competitive once a user is inside. The gap is everything that happens before the user decides to open anything."
-        />
-      </Section>
-
-      {/* ---------- 5 ---------- */}
-      <Section n="5." title="Proposed adaptation for SD Live">
+      <Section title="Adapted for SD Live">
         <p>
-          A live updating home screen widget, Android widget plus iOS WidgetKit,
-          showing the score of the user&apos;s followed or most recent match, and
-          tapping straight through to the match centre.
-        </p>
-
-        <Table
-          head={["Scope", "In v1", "Deferred"]}
-          rows={[
-            [
-              "Sports",
-              "Cricket only",
-              "Football, once the refresh model is proven",
-            ],
-            [
-              "Sizes",
-              "One small widget. Score, and over or minute",
-              "Medium and large layouts, scorecards, multiple matches",
-            ],
-            [
-              "Refresh",
-              "Push-triggered on major events. OS periodic refresh in between",
-              "Ball-by-ball refresh",
-            ],
-            [
-              "Match selection",
-              "Followed team, falling back to the most recent match viewed",
-              "User-configurable match pinning",
-            ],
-          ]}
-        />
-      </Section>
-
-      {/* ---------- 6 ---------- */}
-      <Section
-        n="6."
-        title="The real tradeoff: staleness against engineering time"
-      >
-        <p>
-          Widgets cannot hold the same sub-3-second latency as the in-app
-          experience. Android widgets typically refresh on a periodic background
-          cycle the OS controls, often with 15 to 30 minute minimums, or via
-          push-triggered updates. Push-triggered refresh stays closer to real
-          time, but it means every scoring event has to fan out an update to
-          every active widget instance.
-        </p>
-
-        <Callout tone="flag" label="Where I would have got this wrong">
-          <p>
-            The obvious way to write this tradeoff is as a server cost problem.
-            At SD Live&apos;s current size that argument does not hold. The Play
-            Store lists the app in the 10,000 to 50,000 cumulative install band,
-            so widget fan-out is a rounding error against the traffic already
-            being served. Claiming infrastructure cost as the blocker would be
-            borrowing a constraint from a company at a different stage.
-          </p>
-        </Callout>
-
-        <p>
-          The real constraint has two parts. The first is{" "}
-          <strong>engineering time</strong>, which is the genuinely scarce
-          resource: a widget is two platform specific builds that share almost no
-          code with the app and add a permanent surface to maintain. The second
-          is <strong>staleness the OS imposes on you</strong>. Android background
-          refresh minimums mean a widget can show a wrong score for a quarter of
-          an hour, and a live score product displaying a stale number on the home
-          screen damages trust more than showing nothing at all.
+          An Android widget showing the user&apos;s followed or most recent
+          match, tapping through to the match centre. Scoped tight for v1:
+          cricket only, one small size, push-triggered refresh on major events
+          with the OS cycle in between, and a visible last-updated timestamp so a
+          stale score never pretends to be live. Football, larger layouts and
+          ball-by-ball refresh all wait.
         </p>
       </Section>
 
-      {/* ---------- 7 ---------- */}
-      <Section n="7." title="Verdict">
-        <Callout tone="good" label="Recommendation">
-          <p>
-            <strong>Build it, scoped to major events only.</strong>{" "}
-            Push-triggered updates for wickets, goals and milestones, OS periodic
-            refresh in between, and a visible last-updated timestamp so a stale
-            score never pretends to be live.
-          </p>
-          <p>
-            That keeps the widget trustworthy at the moments users actually
-            check, keeps the build small enough to justify against the
-            quarter&apos;s other work, and does not commit to fan-out economics
-            that only start to bite at a size the app has not reached yet.
-          </p>
-        </Callout>
+      <Section title="The tradeoff">
         <p>
-          Worth being honest about sequencing. This did not make my top three for
-          the quarter, because it is a second surface to build and maintain
-          before the first one is retaining people. It belongs immediately after,
-          and it is the strongest candidate on the list for the quarter
+          Writing this as a server cost problem would be wrong at this stage. The
+          app sits in the 10,000 to 50,000 install band, so widget fan-out is a
+          rounding error against traffic already being served.
+        </p>
+        <p>
+          The real cost is <strong>engineering time</strong>, a platform-specific
+          surface sharing almost no code with the app and needing maintenance
+          forever, against <strong>staleness the OS imposes</strong>. Android
+          background refresh minimums mean the widget can sit on a wrong score,
+          and for a live scores product a confidently wrong number damages trust
+          more than showing nothing. Hence major events only, plus the timestamp.
+        </p>
+      </Section>
+
+      <Section title="Verdict">
+        <p>
+          Build it, but not this quarter. It is a second surface to maintain
+          before the first one retains anybody, so it belongs immediately after
+          the current three and it is the strongest candidate for the quarter
           following.
         </p>
       </Section>
