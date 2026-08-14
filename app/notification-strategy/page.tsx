@@ -67,24 +67,36 @@ export default function Page() {
 
       <DetailStart note="The model below is the answer in working form. Pick a cohort, then step through what they receive across thirty days, and why each one is allowed to interrupt." />
 
-      <Section title="Three cohorts, thirty days, actual copy">
+      <Section title="Six cohorts, thirty days, actual copy">
         <p>
           Rules written as prose hide the thing that actually decides whether a
           notification strategy works, which is what the user reads on a lock
           screen at 23:40. So this is modelled rather than described. Each cohort
-          runs through several match contexts across the month: a tournament, a
-          Test, a league season, a final, and long stretches with nothing on.
+          has a tone, a hard cap on sends per month, and a thirty day arc that
+          runs through several match contexts: a tournament, a Test, a league
+          season, a final, and long stretches with nothing on.
         </p>
 
         <NotificationExplorer />
 
-        <Callout tone="accent" label="The part worth clicking through">
+        <Callout tone="accent" label="Three things worth clicking through">
           <p>
-            Look at the silent days, and at day 2 in the first cohort where two
-            matches were live and we sent nothing. Most notification strategies
-            are written as a list of what to send. The decisions that protect
-            retention are almost all decisions not to send, and they are invisible
-            in a document that only lists triggers.
+            <strong>The silent days.</strong> Day 2 of the tournament installer:
+            two matches live, nothing sent, because that user follows nobody.
+            Most notification strategies are a list of what to send. The
+            decisions that protect retention are nearly all decisions not to
+            send, and they are invisible in a document that only lists triggers.
+          </p>
+          <p>
+            <strong>The fatigue flagged cohort.</strong> Volume drops
+            automatically when open rates fall, before the user reaches for the
+            OS mute. That switch is permanent and invisible to us, so the system
+            has to protect itself from ever provoking it.
+          </p>
+          <p>
+            <strong>Day 30 of the lapsed cohort.</strong> The product says it is
+            going to stop, and then stops. Knowing when to give up on a user is a
+            strategy decision, and almost no notification plan writes it down.
           </p>
         </Callout>
       </Section>
@@ -183,8 +195,8 @@ export default function Page() {
             user having followed something. A squad announcement is only
             interesting if it is your team. An injury only matters if it is your
             player. Without a follow there is nothing legitimate to send, which
-            is why the first cohort in the model receives eight notifications in
-            thirty days and most of them are asking for a follow.
+            is why the tournament installer cohort gets so few notifications and
+            why two of them are asking for a follow.
           </p>
           <p>
             That is the same conclusion the prioritisation reaches from the other

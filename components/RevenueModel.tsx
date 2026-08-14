@@ -74,15 +74,37 @@ const INPUTS: Input[] = [
   },
 ];
 
-const DEFAULTS: Record<string, number> = {
-  mau: 10000,
-  matchDayShare: 40,
-  sessions: 8,
-  screens: 3,
-  slots: 1,
-  fill: 70,
-  ecpm: 40,
+const SCENARIOS: Record<string, Record<string, number>> = {
+  Conservative: {
+    mau: 10000,
+    matchDayShare: 30,
+    sessions: 5,
+    screens: 2,
+    slots: 1,
+    fill: 55,
+    ecpm: 25,
+  },
+  Realistic: {
+    mau: 10000,
+    matchDayShare: 40,
+    sessions: 8,
+    screens: 3,
+    slots: 1,
+    fill: 70,
+    ecpm: 40,
+  },
+  Aggressive: {
+    mau: 10000,
+    matchDayShare: 55,
+    sessions: 12,
+    screens: 5,
+    slots: 2,
+    fill: 85,
+    ecpm: 65,
+  },
 };
+
+const DEFAULTS = SCENARIOS.Realistic;
 
 function inr(n: number) {
   if (n >= 10000000) return `₹${(n / 10000000).toFixed(2)} Cr`;
@@ -108,13 +130,23 @@ function compute(v: Record<string, number>) {
 
 export default function RevenueModel() {
   const [v, setV] = useState<Record<string, number>>(DEFAULTS);
+  const [scenario, setScenario] = useState("Realistic");
   const r = compute(v);
 
-  const set = (key: string, raw: number, i: Input) =>
+  const set = (key: string, raw: number, i: Input) => {
+    setScenario("Custom");
     setV((prev) => ({
       ...prev,
       [key]: Math.max(i.min, Math.min(i.max, isNaN(raw) ? i.min : raw)),
     }));
+  };
+
+  const applyScenario = (name: string) => {
+    setScenario(name);
+    // MAU is the one input a scenario should not overwrite, since it is a fact
+    // about the business rather than an optimism setting.
+    setV((prev) => ({ ...SCENARIOS[name], mau: prev.mau }));
+  };
 
   // same model, three different scales, so the shape of the curve is visible
   const scales = [10000, 100000, 500000].map((mau) => ({
@@ -127,53 +159,88 @@ export default function RevenueModel() {
       <div className="grid lg:grid-cols-[1fr_260px]">
         {/* inputs */}
         <div className="border-b border-line p-5 lg:border-b-0 lg:border-r">
-          <div className="flex items-center justify-between">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-faint">
+            Scenario
+          </p>
+          <div className="mt-2 flex flex-wrap gap-1.5">
+            {["Conservative", "Realistic", "Aggressive"].map((s) => (
+              <button
+                key={s}
+                onClick={() => applyScenario(s)}
+                aria-pressed={scenario === s}
+                className={`rounded-md border px-3 py-1.5 text-[12.5px] font-medium transition-colors duration-150 ${
+                  scenario === s
+                    ? "border-ink bg-ink text-white"
+                    : "border-line bg-white text-body hover:bg-shell"
+                }`}
+              >
+                {s}
+              </button>
+            ))}
+            {scenario === "Custom" && (
+              <span className="rounded-md border border-dashed border-line px-3 py-1.5 text-[12.5px] text-faint">
+                Custom
+              </span>
+            )}
+          </div>
+
+          <div className="mt-5 flex items-center justify-between">
             <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-faint">
               Assumptions, all editable
             </p>
             <button
-              onClick={() => setV(DEFAULTS)}
+              onClick={() => {
+                setV(DEFAULTS);
+                setScenario("Realistic");
+              }}
               className="rounded border border-line px-2 py-1 text-[11.5px] text-muted transition-colors hover:bg-block hover:text-ink"
             >
               Reset
             </button>
           </div>
 
-          <div className="mt-3 divide-y divide-line-soft">
+          <div className="mt-2 divide-y divide-line-soft">
             {INPUTS.map((i) => (
-              <div
-                key={i.key}
-                className="flex items-center gap-4 py-2.5 first:pt-0"
-              >
-                <div className="min-w-0 flex-1">
+              <div key={i.key} className="py-3 first:pt-1">
+                <div className="flex items-baseline gap-4">
                   <label
                     htmlFor={`in-${i.key}`}
-                    className="block text-[13.5px] font-medium text-ink"
+                    className="min-w-0 flex-1 text-[13.5px] font-medium text-ink"
                   >
                     {i.label}
                   </label>
-                  <p className="mt-0.5 text-[12px] leading-snug text-faint">
-                    {i.hint}
-                  </p>
+                  <div className="flex shrink-0 items-center gap-1">
+                    {i.suffix === "₹" && (
+                      <span className="text-[13px] text-faint">₹</span>
+                    )}
+                    <input
+                      id={`in-${i.key}`}
+                      type="number"
+                      value={v[i.key]}
+                      step={i.step}
+                      min={i.min}
+                      max={i.max}
+                      onChange={(e) => set(i.key, Number(e.target.value), i)}
+                      className="w-[88px] rounded-md border border-line bg-white px-2.5 py-1 text-right text-[13.5px] tabular-nums text-ink outline-none transition-colors focus:border-accent"
+                    />
+                    {i.suffix === "%" && (
+                      <span className="text-[13px] text-faint">%</span>
+                    )}
+                  </div>
                 </div>
-                <div className="flex shrink-0 items-center gap-1">
-                  {i.suffix === "₹" && (
-                    <span className="text-[13px] text-faint">₹</span>
-                  )}
-                  <input
-                    id={`in-${i.key}`}
-                    type="number"
-                    value={v[i.key]}
-                    step={i.step}
-                    min={i.min}
-                    max={i.max}
-                    onChange={(e) => set(i.key, Number(e.target.value), i)}
-                    className="w-[92px] rounded-md border border-line bg-white px-2.5 py-1.5 text-right text-[13.5px] tabular-nums text-ink outline-none transition-colors focus:border-accent"
-                  />
-                  {i.suffix === "%" && (
-                    <span className="text-[13px] text-faint">%</span>
-                  )}
-                </div>
+                <input
+                  type="range"
+                  aria-label={`${i.label} slider`}
+                  value={v[i.key]}
+                  step={i.step}
+                  min={i.min}
+                  max={i.max}
+                  onChange={(e) => set(i.key, Number(e.target.value), i)}
+                  className="mt-2 h-1 w-full cursor-pointer appearance-none rounded-full bg-line accent-accent"
+                />
+                <p className="mt-1 text-[12px] leading-snug text-faint">
+                  {i.hint}
+                </p>
               </div>
             ))}
           </div>

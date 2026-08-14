@@ -8,206 +8,134 @@ const TIER_STYLE: Record<Push["tier"], string> = {
   live: "bg-good-soft text-good border-[#c9e3d6]",
   milestone: "bg-good-soft text-good border-[#c9e3d6]",
   result: "bg-block text-muted border-line",
-  "quiet-day": "bg-flag-soft text-flag border-[#ebd7bd]",
+  "quiet-day": "bg-accent-soft text-accent border-[#cfe3f8]",
   winback: "bg-flag-soft text-flag border-[#ebd7bd]",
+  silent: "bg-block text-muted border-line",
 };
-
-/** A day with no entry at all: nothing was sent and nothing needed to be. */
-function isSilentDay(day: number, pushes: Push[]) {
-  return !pushes.some((p) => p.day === day);
-}
 
 export default function NotificationExplorer() {
   const [cohortId, setCohortId] = useState(COHORTS[1].id);
-  const [selected, setSelected] = useState(0);
+  const [index, setIndex] = useState(0);
 
   const cohort = COHORTS.find((c) => c.id === cohortId)!;
   const pushes = cohort.pushes;
-  const active = pushes[Math.min(selected, pushes.length - 1)];
+  const active = pushes[Math.min(index, pushes.length - 1)];
+  const isSilent = active.tier === "silent";
 
-  const days = useMemo(() => Array.from({ length: 30 }, (_, i) => i + 1), []);
-  const activeDays = useMemo(
-    () => new Set(pushes.map((p) => p.day)),
-    [pushes],
-  );
+  const stats = useMemo(() => {
+    const sends = pushes.filter((p) => p.tier !== "silent");
+    const held = pushes.filter((p) => p.held).length;
+    const silentDays = new Set(
+      pushes.filter((p) => p.tier === "silent").map((p) => p.day),
+    );
+    const sendDays = new Set(sends.map((p) => p.day));
+    return {
+      sends: sends.length,
+      held,
+      quietDays: 30 - sendDays.size,
+      shownSilent: silentDays.size,
+    };
+  }, [pushes]);
 
   function pickCohort(id: string) {
     setCohortId(id);
-    setSelected(0);
-  }
-
-  function pickDay(day: number) {
-    const idx = pushes.findIndex((p) => p.day === day);
-    if (idx >= 0) setSelected(idx);
+    setIndex(0);
   }
 
   return (
-    <div className="mt-6 overflow-hidden rounded-xl border border-line">
-      {/* ---------- cohort tabs ---------- */}
-      <div className="flex flex-wrap gap-1 border-b border-line bg-shell p-2">
-        {COHORTS.map((c) => (
-          <button
-            key={c.id}
-            onClick={() => pickCohort(c.id)}
-            aria-pressed={c.id === cohortId}
-            className={`rounded-md px-3 py-2 text-left text-[13px] font-medium transition-colors duration-150 ${
-              c.id === cohortId
-                ? "bg-white text-ink shadow-[0_1px_2px_rgba(15,23,42,0.08)]"
-                : "text-muted hover:bg-white/60 hover:text-ink"
-            }`}
-          >
-            {c.name}
-          </button>
+    <div className="mt-6 overflow-hidden rounded-xl border border-line bg-white">
+      {/* ================= KPI strip ================= */}
+      <div className="grid grid-cols-2 gap-px border-b border-line bg-line sm:grid-cols-4">
+        {[
+          {
+            k: "Sends in 30 days",
+            v: `${stats.sends}`,
+            s: `cap ${cohort.cap}`,
+          },
+          {
+            k: "Days with nothing",
+            v: `${stats.quietDays}`,
+            s: "of 30",
+          },
+          {
+            k: "Held by quiet hours",
+            v: `${stats.held}`,
+            s: "rescheduled, not dropped",
+          },
+          { k: "Tone", v: cohort.tone, s: "how this cohort is written" },
+        ].map((c) => (
+          <div key={c.k} className="bg-shell px-4 py-3">
+            <p className="text-[10.5px] font-semibold uppercase tracking-[0.08em] text-faint">
+              {c.k}
+            </p>
+            <p className="mt-1 text-[17px] font-semibold leading-tight tracking-tight text-ink">
+              {c.v}
+            </p>
+            <p className="mt-0.5 text-[11.5px] text-faint">{c.s}</p>
+          </div>
         ))}
       </div>
 
-      <div className="grid lg:grid-cols-[1fr_290px]">
-        {/* ---------- left: cohort, timeline, rule ---------- */}
-        <div className="border-b border-line p-5 lg:border-b-0 lg:border-r">
-          <p className="text-[14.5px] leading-relaxed text-body">{cohort.who}</p>
-
-          <dl className="mt-4 grid gap-px overflow-hidden rounded-md border border-line bg-line sm:grid-cols-2">
-            <div className="bg-shell px-3.5 py-2.5">
-              <dt className="text-[11px] font-semibold uppercase tracking-[0.08em] text-faint">
-                Setup
-              </dt>
-              <dd className="mt-1 text-[13px] text-body">{cohort.setup}</dd>
-            </div>
-            <div className="bg-shell px-3.5 py-2.5">
-              <dt className="text-[11px] font-semibold uppercase tracking-[0.08em] text-faint">
-                Volume
-              </dt>
-              <dd className="mt-1 text-[13px] text-body">{cohort.volume}</dd>
-            </div>
-          </dl>
-
-          <p className="mt-4 border-l-2 border-ink pl-3.5 text-[14.5px] leading-relaxed text-ink">
-            {cohort.principle}
-          </p>
-
-          {/* day strip */}
-          <div className="mt-6">
-            <div className="flex items-center justify-between">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-faint">
-                Day 1 to 30
-              </p>
-              <p className="text-[11.5px] text-faint">
-                Filled days sent something. Tap one.
-              </p>
-            </div>
-            <div className="mt-2 flex flex-wrap gap-1">
-              {days.map((d) => {
-                const has = activeDays.has(d);
-                const isActive = has && active.day === d;
-                return (
-                  <button
-                    key={d}
-                    onClick={() => pickDay(d)}
-                    disabled={!has}
-                    aria-label={
-                      has ? `Day ${d}, notification sent` : `Day ${d}, silent`
-                    }
-                    className={`h-7 w-7 rounded text-[11px] tabular-nums transition-all duration-150 ${
-                      isActive
-                        ? "bg-ink text-white"
-                        : has
-                          ? "bg-block text-ink hover:bg-line"
-                          : "cursor-default bg-white text-faint/50"
-                    } ${has ? "border border-line" : "border border-line-soft"}`}
-                  >
-                    {d}
-                  </button>
-                );
-              })}
-            </div>
-            <p className="mt-2.5 text-[12.5px] leading-relaxed text-faint">
-              {isSilentDay(2, pushes) ? "" : ""}
-              The empty days are the strategy working, not the strategy missing.
-              Every one of them is a decision not to interrupt.
+      <div className="grid lg:grid-cols-[268px_1fr]">
+        {/* ================= phone, left ================= */}
+        <div className="border-b border-line bg-shell p-5 lg:border-b-0 lg:border-r">
+          <div className="sticky top-24">
+            <p className="mb-2 text-center text-[11px] font-semibold uppercase tracking-[0.08em] text-faint">
+              Lock screen, day {active.day}
             </p>
-          </div>
 
-          {/* rule for the selected push */}
-          <div className="mt-6 rounded-md border border-line bg-shell p-4">
-            <div className="flex flex-wrap items-center gap-2">
-              <span
-                className={`rounded border px-2 py-0.5 text-[11px] font-medium ${TIER_STYLE[active.tier]}`}
-              >
-                {TIER_LABEL[active.tier]}
-              </span>
-              <span className="text-[12px] text-faint">
-                Day {active.day}, {active.time}
-              </span>
-            </div>
-            <p className="mt-2.5 text-[12.5px] uppercase tracking-[0.06em] text-faint">
-              {active.context}
-            </p>
-            <p className="mt-3 text-[14.5px] leading-relaxed text-body">
-              <span className="font-semibold text-ink">Why this fires. </span>
-              {active.rule}
-            </p>
-            {active.held && (
-              <p className="mt-3 flex items-start gap-2 rounded border border-[#ebd7bd] bg-flag-soft px-3 py-2 text-[13px] leading-relaxed text-flag">
-                <span className="font-semibold">Quiet hours:</span>
-                {active.held}
-              </p>
-            )}
-          </div>
-        </div>
+            <div className="mx-auto w-[218px] rounded-[26px] border-[7px] border-[#1f1f1e] bg-[#1f1f1e] shadow-[0_16px_40px_-18px_rgba(0,0,0,0.55)]">
+              <div className="relative overflow-hidden rounded-[19px] bg-gradient-to-b from-[#3a4a63] via-[#31415a] to-[#26334a]">
+                <div className="absolute left-1/2 top-1.5 h-[16px] w-[66px] -translate-x-1/2 rounded-full bg-[#1f1f1e]" />
 
-        {/* ---------- right: phone ---------- */}
-        <div className="flex items-start justify-center bg-shell p-5">
-          <div className="sticky top-24 w-[236px]">
-            <div className="rounded-[28px] border-[7px] border-[#1f1f1e] bg-[#1f1f1e] shadow-[0_16px_40px_-16px_rgba(0,0,0,0.5)]">
-              <div className="relative overflow-hidden rounded-[21px] bg-gradient-to-b from-[#3a4a63] via-[#31415a] to-[#26334a]">
-                {/* notch */}
-                <div className="absolute left-1/2 top-1.5 h-[18px] w-[74px] -translate-x-1/2 rounded-full bg-[#1f1f1e]" />
-
-                {/* lock screen clock */}
-                <div className="px-4 pb-3 pt-9 text-center text-white">
-                  <p className="text-[34px] font-light leading-none tabular-nums">
+                <div className="px-3 pb-3 pt-8 text-center text-white">
+                  <p className="text-[32px] font-light leading-none tabular-nums">
                     {active.time}
                   </p>
-                  <p className="mt-1 text-[11px] font-light text-white/70">
-                    Day {active.day} of 30
+                  <p className="mt-1 text-[10.5px] font-light text-white/65">
+                    {active.context}
                   </p>
                 </div>
 
-                {/* notification card */}
-                <div className="px-2.5 pb-5">
-                  {active.title === "Nothing sent" ? (
-                    <div className="rounded-[15px] border border-dashed border-white/25 px-3.5 py-5 text-center">
-                      <p className="text-[12.5px] font-medium text-white/85">
+                <div className="px-2 pb-5">
+                  {isSilent ? (
+                    <div className="rounded-[14px] border border-dashed border-white/25 px-3 py-6 text-center">
+                      <p className="text-[12px] font-medium text-white/85">
                         No notification
                       </p>
-                      <p className="mt-1 text-[11.5px] leading-relaxed text-white/55">
+                      <p className="mt-1 text-[11px] leading-relaxed text-white/55">
                         {active.body}
                       </p>
                     </div>
                   ) : (
-                    <div className="rounded-[15px] bg-white/92 px-3 py-2.5 shadow-lg backdrop-blur-md">
+                    <div className="rounded-[14px] bg-white/95 px-2.5 py-2.5 shadow-lg">
                       <div className="flex items-center gap-1.5">
                         <span className="flex h-[15px] w-[15px] items-center justify-center rounded-[4px] bg-ink text-[7.5px] font-bold text-white">
                           SD
                         </span>
-                        <span className="text-[10px] font-medium uppercase tracking-wide text-[#5b5a56]">
+                        <span className="text-[9.5px] font-semibold text-[#5b5a56]">
                           SD Live
                         </span>
-                        <span className="ml-auto text-[10px] text-[#8b8a86]">
-                          now
+                        <span className="text-[9.5px] text-[#9b9a97]">
+                          · Push · now
                         </span>
                       </div>
-                      <p className="mt-1.5 text-[12.5px] font-semibold leading-snug text-[#1d1d1b]">
+                      <p className="mt-1.5 text-[12px] font-semibold leading-snug text-[#1d1d1b]">
                         {active.title}
                       </p>
-                      <p className="mt-0.5 text-[12px] leading-snug text-[#4a4945]">
+                      <p className="mt-0.5 text-[11.5px] leading-snug text-[#4a4945]">
                         {active.body}
                       </p>
+                      {active.cta && (
+                        <div className="mt-2 rounded-[8px] bg-accent px-2 py-1.5 text-center text-[10.5px] font-semibold text-white">
+                          {active.cta}
+                        </div>
+                      )}
                     </div>
                   )}
 
                   {active.held && (
-                    <p className="mt-2 px-1 text-center text-[10px] leading-relaxed text-white/60">
+                    <p className="mt-2 px-1 text-center text-[9.5px] leading-relaxed text-white/60">
                       Delivered at 08:00, not when it fired
                     </p>
                   )}
@@ -215,29 +143,167 @@ export default function NotificationExplorer() {
               </div>
             </div>
 
-            {/* stepper */}
+            <p className="mt-2.5 text-center text-[11px] text-faint">
+              {cohort.name} · {cohort.tone}
+            </p>
+
             <div className="mt-3 flex items-center justify-between">
               <button
-                onClick={() => setSelected((s) => Math.max(0, s - 1))}
-                disabled={selected === 0}
+                onClick={() => setIndex((s) => Math.max(0, s - 1))}
+                disabled={index === 0}
                 className="rounded-md border border-line bg-white px-2.5 py-1.5 text-[12px] text-ink transition-colors hover:bg-block disabled:opacity-35"
               >
                 Previous
               </button>
               <span className="text-[11.5px] tabular-nums text-faint">
-                {selected + 1} of {pushes.length}
+                {index + 1} of {pushes.length}
               </span>
               <button
                 onClick={() =>
-                  setSelected((s) => Math.min(pushes.length - 1, s + 1))
+                  setIndex((s) => Math.min(pushes.length - 1, s + 1))
                 }
-                disabled={selected === pushes.length - 1}
+                disabled={index === pushes.length - 1}
                 className="rounded-md border border-line bg-white px-2.5 py-1.5 text-[12px] text-ink transition-colors hover:bg-block disabled:opacity-35"
               >
                 Next
               </button>
             </div>
           </div>
+        </div>
+
+        {/* ================= controls, right ================= */}
+        <div className="p-5">
+          {/* try this */}
+          <div className="rounded-md border-l-2 border-accent bg-accent-soft/50 px-4 py-3">
+            <p className="text-[10.5px] font-semibold uppercase tracking-[0.1em] text-accent">
+              Try this
+            </p>
+            <p className="mt-1.5 text-[14px] font-semibold text-ink">
+              {cohort.name} on day {active.day}
+            </p>
+            <ul className="mt-2 space-y-1 text-[13px] leading-relaxed text-body">
+              <li>
+                {isSilent ? "Nothing fires today. " : "A push fires today. "}
+                Tone for this cohort:{" "}
+                <strong className="text-ink">{cohort.tone}</strong>. Cap:{" "}
+                <strong className="text-ink">{cohort.cap} / 30 days</strong>.
+              </li>
+              <li>
+                Sends on days{" "}
+                {pushes
+                  .filter((p) => p.tier !== "silent")
+                  .map((p) => p.day)
+                  .filter((d, i, a) => a.indexOf(d) === i)
+                  .join(" · ")}
+                .
+              </li>
+              <li>
+                Switch cohorts above and step through the day chips to walk the
+                30 day arc.
+              </li>
+            </ul>
+          </div>
+
+          {/* cohorts */}
+          <p className="mt-5 text-[10.5px] font-semibold uppercase tracking-[0.1em] text-faint">
+            Cohort
+          </p>
+          <div className="mt-2 grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
+            {COHORTS.map((c) => (
+              <button
+                key={c.id}
+                onClick={() => pickCohort(c.id)}
+                aria-pressed={c.id === cohortId}
+                className={`rounded-md border px-3 py-2.5 text-left transition-colors duration-150 ${
+                  c.id === cohortId
+                    ? "border-ink bg-block"
+                    : "border-line hover:border-faint hover:bg-shell"
+                }`}
+              >
+                <span className="block text-[13px] font-semibold text-ink">
+                  {c.name}
+                </span>
+                <span className="mt-0.5 block text-[11.5px] leading-snug text-muted">
+                  {c.tone}
+                </span>
+              </button>
+            ))}
+          </div>
+
+          {/* day chips */}
+          <div className="mt-5 flex items-center justify-between">
+            <p className="text-[10.5px] font-semibold uppercase tracking-[0.1em] text-faint">
+              Day
+            </p>
+            <p className="flex items-center gap-3 text-[11px] text-faint">
+              <span className="flex items-center gap-1.5">
+                <span className="h-2 w-2 rounded-full bg-ink" /> fires
+              </span>
+              <span className="flex items-center gap-1.5">
+                <span className="h-2 w-2 rounded-full border border-line bg-white" />{" "}
+                silent
+              </span>
+            </p>
+          </div>
+          <div className="mt-2 flex flex-wrap gap-1.5">
+            {pushes.map((p, i) => {
+              const on = i === index;
+              const fires = p.tier !== "silent";
+              return (
+                <button
+                  key={`${p.day}-${p.time}`}
+                  onClick={() => setIndex(i)}
+                  className={`flex items-center gap-1.5 rounded-md border px-2.5 py-1.5 text-[12px] tabular-nums transition-colors duration-150 ${
+                    on
+                      ? "border-ink bg-ink text-white"
+                      : "border-line bg-white text-body hover:bg-shell"
+                  }`}
+                >
+                  D{p.day}
+                  <span
+                    className={`h-1.5 w-1.5 rounded-full ${
+                      fires
+                        ? on
+                          ? "bg-white"
+                          : "bg-ink"
+                        : on
+                          ? "border border-white/60"
+                          : "border border-line bg-white"
+                    }`}
+                  />
+                </button>
+              );
+            })}
+          </div>
+
+          {/* why */}
+          <div className="mt-5 rounded-md border border-line bg-shell p-4">
+            <div className="flex flex-wrap items-center gap-2">
+              <span
+                className={`rounded border px-2 py-0.5 text-[11px] font-medium ${TIER_STYLE[active.tier]}`}
+              >
+                {TIER_LABEL[active.tier]}
+              </span>
+              <span className="text-[12px] text-faint">
+                Day {active.day} · {active.time}
+              </span>
+            </div>
+            <p className="mt-3 text-[14px] leading-relaxed text-body">
+              <span className="font-semibold text-ink">
+                {isSilent ? "Why nothing fires. " : "Why this fires. "}
+              </span>
+              {active.rule}
+            </p>
+            {active.held && (
+              <p className="mt-3 rounded border border-[#ebd7bd] bg-flag-soft px-3 py-2 text-[13px] leading-relaxed text-flag">
+                <strong>Quiet hours.</strong> {active.held}
+              </p>
+            )}
+          </div>
+
+          <p className="mt-4 border-l-2 border-line pl-3.5 text-[13.5px] leading-relaxed text-muted">
+            {cohort.principle}
+          </p>
         </div>
       </div>
     </div>
