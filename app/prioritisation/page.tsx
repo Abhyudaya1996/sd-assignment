@@ -45,28 +45,34 @@ export default function Page() {
       <Answer
         points={[
           <>
-            <strong>Notification quiet hours and relevance controls.</strong>{" "}
-            Give users control over which alerts they get and when, so the app
-            stops waking them at 2am for a match they do not care about. This is
-            first because notifications are the only thing that reaches out to a
-            user who has not opened the app, and because it is the one item on
-            the list that still does something useful on a day when nothing is
-            live.
+            <strong>Notification relevance controls, then quiet hours.</strong>{" "}
+            Let users choose which alerts they get, and stop the app waking them
+            at 2am. Notifications are the only channel that reaches a user who
+            has not opened the app, so protecting that channel protects the only
+            lever we have on someone who has drifted. To be precise about the
+            mechanism: quiet hours prevent harm when an event fires at a bad
+            hour, they do not create value on a dead day. The relevance half is
+            what earns the return visit.
           </>,
           <>
             <strong>Live Feed.</strong> A single feed of what is happening across
             every live match, instead of the action being locked inside one match
             page at a time. It is the only item here that gives someone a new
-            reason to open the app, rather than making an existing visit slightly
-            better.
+            reason to open the app rather than improving a visit they were
+            already making, which is why it scores Impact 3 and why it is the
+            one item I would protect if the quarter got shorter.
           </>,
           <>
-            <strong>Faster app-resume, but measure it first.</strong> How quickly
-            the app shows the current score when you switch back to it. This
-            scores highest of all eight, but only because I assumed resume is slow
-            today, and nobody has checked. One week of measurement tells us
-            whether this is the most valuable item on the list or not a problem at
-            all.
+            <strong>Faster app-resume, measured in week one.</strong> How
+            quickly the app shows the current score when you switch back to it.
+            It scores highest of all eight, but only because I assumed resume is
+            slow, and nobody has checked. One week of instrumentation decides it.{" "}
+            <strong>
+              If p95 resume is already good, the slot goes to Match Timeline
+              Preview
+            </strong>{" "}
+            , which is one person month and improves the screen people look at
+            most. That is the commitment either way, not a gap.
           </>,
         ]}
       >
@@ -75,9 +81,10 @@ export default function Page() {
           optimises monetisation in a quarter that ranks retention above it.
         </p>
         <p className="mt-3 text-[15px] text-muted">
-          RICE ranked these differently. I have overridden it twice, for the same
-          stated reason both times, and the working below shows why the scores
-          were not stable enough to decide it on their own.
+          RICE ranks these differently. I promote quiet hours over its raw score
+          for a reason I state below, and I make the top-scoring item
+          conditional on a measurement. The working shows why the scores were
+          not stable enough to decide this on their own.
         </p>
       </Answer>
 
@@ -102,8 +109,14 @@ export default function Page() {
           <p>
             Reach enters RICE linearly. If every item&apos;s reach is expressed
             as a share of the same base, the base cancels out of the ordering.
-            The ranking below is <strong>identical</strong> whether M is 2,500 or
-            600,000.
+            The seven items below are <strong>ranked identically</strong> whether
+            M is 2,500 or 600,000.
+          </p>
+          <p>
+            That only works because they all reach a slice of the{" "}
+            <em>existing</em> base. The Portuguese localisation pilot does not,
+            so I have taken it out of the table rather than force it onto a
+            denominator it does not share. It is handled separately below.
           </p>
           <p>
             What the absolute number does change is not the order of the list. It
@@ -166,6 +179,21 @@ export default function Page() {
             ],
             [
               <>
+                <strong>1.</strong> Live Feed
+              </>,
+              <>
+                0.70M
+                <span className="block text-[11.5px] text-faint">
+                  match-day users
+                </span>
+              </>,
+              "3",
+              "80%",
+              "3",
+              <strong key="s">0.560M</strong>,
+            ],
+            [
+              <>
                 <strong>2.</strong> Match Timeline Preview
               </>,
               <>
@@ -178,21 +206,6 @@ export default function Page() {
               "70%",
               "1",
               <strong key="s">0.420M</strong>,
-            ],
-            [
-              <>
-                <strong>1.</strong> Live Feed
-              </>,
-              <>
-                0.70M
-                <span className="block text-[11.5px] text-faint">
-                  match-day users
-                </span>
-              </>,
-              "2",
-              "80%",
-              "3",
-              <strong key="s">0.373M</strong>,
             ],
             [
               <>
@@ -241,21 +254,6 @@ export default function Page() {
             ],
             [
               <>
-                <strong>4.</strong> Portuguese localisation pilot
-              </>,
-              <>
-                0.08M
-                <span className="block text-[11.5px] text-faint">
-                  new-market pilot
-                </span>
-              </>,
-              "1",
-              "40%",
-              "2",
-              "0.016M",
-            ],
-            [
-              <>
                 <strong>8.</strong> Ad-free subscription tier
               </>,
               <>
@@ -295,13 +293,13 @@ export default function Page() {
           rows={[
             [
               <>
-                Live Feed Impact <strong>2 to 3</strong>
+                App-resume Effort <strong>2 to 4</strong>
               </>,
-              "By my own scale, creating a new reason to open the app is a 3. Live Feed is the only item here that adds one. The other seven improve something that already exists.",
+              "Cold start, cache hydration and socket reconnect are three different problems. Two person months assumes they are one.",
               <>
-                0.373M to <strong>0.560M</strong>
+                0.630M to <strong>0.315M</strong>
                 <span className="block text-[12.5px] text-faint">
-                  moves to 2nd
+                  falls to 4th
                 </span>
               </>,
             ],
@@ -311,9 +309,9 @@ export default function Page() {
               </>,
               "It needs cross-match updates, throttling on busy moments, a way to retract a wrong incident, catch-up after going offline, and country-level filtering. All of which I spec in the Live Feed PRD.",
               <>
-                0.373M to <strong>0.187M</strong>
+                0.560M to <strong>0.280M</strong>
                 <span className="block text-[12.5px] text-faint">
-                  falls to 4th
+                  falls to 3rd
                 </span>
               </>,
             ],
@@ -357,33 +355,7 @@ export default function Page() {
           caption="The last row is the point of writing the table in terms of M. The input I am least sure about is the one that cannot change the answer. The inputs I am most confident in, Impact and Effort, are the ones that flip it."
         />
 
-        <Callout tone="flag" label="Where the base-invariance argument actually breaks">
-          <p>
-            It only holds cleanly for six of the eight items. Faster app-resume,
-            Live Feed, quiet hours, Timeline Preview, player statistics and the
-            prediction module are all genuine percentages of the current base,
-            so they shrink and grow with M together and their ratio to each
-            other never changes.
-          </p>
-          <p>
-            The Portuguese pilot and the ad-free tier are different. Their reach
-            was written as a fixed cohort size, roughly 50,000 to 80,000, not as
-            a share of M, because a pilot or a paywall audience is sized on its
-            own terms rather than as a slice of the existing base. At M in the
-            hundreds of thousands that distinction is invisible. At the
-            app&apos;s real size, in the 10,000 to 50,000 install band, it stops
-            being invisible: a fixed reach number sitting near or above the
-            entire current user base is not a small estimation error, it is a
-            sign the item was scoped for a company at a different stage.
-          </p>
-          <p>
-            That does not rescue the ranking claim for all eight items, so I
-            will not pretend it does. What it does is point the same direction
-            twice. Both items were already my bottom two on RICE, and the one
-            item I explicitly deprioritise, the ad-free tier, is now
-            deprioritised for a second, independent reason.
-          </p>
-        </Callout>
+        
 
         <p>
           Four single notch changes, four different rankings. So I am not going to
@@ -466,15 +438,20 @@ export default function Page() {
         >
           <p>
             The only item on the backlog that creates a new reason to open the
-            app rather than improving an existing one. Today a user with no strong
-            reason to open gets nothing. A feed of what is happening across every
-            live match gives them one. That is why it has the highest ceiling
-            here, even though its score does not say so.
+            app rather than improving an existing one. Today a user with no
+            strong reason to open gets nothing. A feed of what is happening
+            across every live match gives them one, which is why it scores
+            Impact 3 on my own scale.
           </p>
           <p>
-            It needs to be scoped hard or the three person month estimate is
-            fiction. V1 should be cricket only, wickets and milestones only, with
-            no correction pipeline. Details in the Live Feed PRD.
+            V1 is frozen at cricket only, wickets and milestones only,
+            chronological. It does <strong>include</strong> correction handling,
+            because a feed whose headline items are wickets cannot ship without
+            handling a wicket being reversed on review. An earlier draft of this
+            page said corrections could wait, which made the item look cheaper
+            than it is. Three person months covers the version with corrections,
+            and it is still my estimate rather than engineering&apos;s. Full scope
+            in the Live Feed PRD.
           </p>
           <Callout tone="flag" label="A second risk, and it is a real one">
             <p>
@@ -527,33 +504,59 @@ export default function Page() {
 
       <Section title="Where I have departed from the scores, stated plainly">
         <p>
-          My top 3 is not the table&apos;s top 3. Better to say that plainly than
-          let it pass.
+          My top 3 is not the table&apos;s top 3. One promotion and one
+          condition, both stated.
         </p>
         <List>
           <li>
-            <strong>
-              Match Timeline Preview scores 2nd and does not make my list.
-            </strong>{" "}
-            It is a good item, cheap, and it improves the screen people look at
-            most. But it makes an existing visit slightly better. It does not
-            create a return visit. Against an objective that puts D30 retention
-            first, that is the wrong kind of improvement. If the objective were
-            session quality or MAU, it would be in my top 3.
+            <strong>Quiet hours and relevance is 4th by score and 1st on my
+            list.</strong>{" "}
+            The score measures how many current users an item touches. The
+            objective is about new users staying, and notifications are the only
+            channel that reaches someone who has stopped opening the app. A
+            feature that protects the sole outbound channel outranks its own
+            reach number.
           </li>
           <li>
-            <strong>App-resume scores 1st and I have made it conditional</strong>{" "}
-            for the reason above. The score depends on a fact nobody has
-            verified.
+            <strong>App-resume is 1st by score and conditional on week one.</strong>{" "}
+            Its score rests on an unverified assumption. If the measurement says
+            resume is fine, Match Timeline Preview takes the slot.
           </li>
         </List>
         <p>
-          If I overrode the framework on every item it would just be decoration.
-          Two departures, both for the same stated reason, is a position I can
-          defend rather than a pattern of ignoring my own analysis. The reason is
-          the same in both cases: the scores measure how many current users a
-          feature touches, and the objective is about new users staying.
+          Match Timeline Preview at 3rd is the item I am closest to being wrong
+          about. It is cheap, and it improves the most-viewed screen. I have it
+          out of the committed three because it makes an existing visit better
+          rather than creating a return visit, and this quarter is judged on
+          returns. On an MAU or session-quality objective it would be top three.
         </p>
+      </Section>
+
+      <Section title="The one item RICE cannot score: the Portuguese pilot">
+        <p>
+          Every other item reaches a slice of the users SD Live already has. A
+          new-market pilot does not. Its reach is people who are not in the base
+          yet, so putting it on the same denominator as the rest would be
+          comparing a retention lever against an acquisition bet using a number
+          that means different things in each case.
+        </p>
+        <p>
+          So I have scored it with judgement instead. It is out this quarter,
+          for the same reason the ad-free tier is out: the objective ranks
+          keeping the users we have above finding new ones, and a market entry
+          is the most expensive way to test a product that does not yet hold the
+          audience it has. Worth noting that the Live Feed PRD still assumes
+          Brazil exists, which is why it specifies copy templates built ready
+          for translation now. Preparing for a market is cheap. Entering one is
+          not.
+        </p>
+        <Callout label="Revisit trigger">
+          <p>
+            When D30 for the India base is trending up, or when the web ecosystem
+            shows meaningful Portuguese-language traffic that the app cannot
+            currently serve.
+          </p>
+        </Callout>
       </Section>
 
       <Section title="Explicit non-goal: the ad-free subscription tier">

@@ -191,9 +191,9 @@ export default function Page() {
             ],
             [
               <strong key="b">Test match</strong>,
-              "Session breaks, day close summary, centuries, five-wicket hauls, follow-on and declaration calls",
-              "Individual wickets, individual sessions of slow play",
-              "Five days, and almost nothing in a given over is urgent. Users want the shape of the day. Alerting per wicket across five days is roughly forty notifications.",
+              "One day-close summary per day, plus centuries, five-wicket hauls, follow-on and declaration calls. Hard cap of two per day",
+              "Individual wickets, and session-break alerts. Three sessions across five days is fifteen sends from one match",
+              "Five days, and almost nothing in a given over is urgent. The cap matters as much as the trigger list: a format this long can exhaust a month's budget by itself.",
             ],
             [
               <strong key="c">Football league match</strong>,
@@ -203,9 +203,9 @@ export default function Page() {
             ],
             [
               <strong key="d">Knockout final</strong>,
-              "All key events for followers of both clubs. For everyone else, one opt-in ask before kick-off and one result after",
-              "Anything that overrides an existing quiet-hours or per-team setting",
-              "A final is culturally bigger than a fixture and justifies reaching lapsed and neutral users. It does not justify ignoring what they already told us.",
+              "All key events for followers of both clubs. For non-followers who previously opted into a major-events category, one ask before kick-off and one result after",
+              "Anything to a user who never opted into that category, including the ask itself. And anything overriding quiet hours or per-team settings",
+              "A final justifies reaching lapsed and neutral users who agreed to hear about big moments. It does not create consent that was never given: an unsolicited push asking permission is still an unsolicited push.",
             ],
           ]}
         />
@@ -217,9 +217,13 @@ export default function Page() {
             wrong trade. A product that quietly ignores a user&apos;s
             notification settings wins that night and loses the permission
             permanently, and notification permission is the only channel that
-            reaches someone who has not opened the app. Wider reach for a final
-            goes through a separate category the user explicitly opted into, or
-            it does not happen.
+            reaches someone who has not opened the app.
+          </p>
+          <p>
+            Wider reach for a final goes through a major-events category the user
+            opted into earlier, at onboarding or in settings. The pre-match ask
+            goes only to people already in that category, never as a cold send,
+            because a push asking permission is still a push.
           </p>
         </Callout>
       </Section>

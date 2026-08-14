@@ -116,12 +116,36 @@ export default function Page() {
         </p>
 
         <Sub>1.3 Success metrics</Sub>
+        <Callout tone="accent" label="Outcome, proxy, guardrail. Not the same thing">
+          <p>
+            <strong>Outcome</strong> is what the business is trying to move:
+            match-day DAU, and D30 retention above it per the brief&apos;s
+            hierarchy. <strong>Proxy</strong> is the feature-adoption number that
+            tells us early whether the mechanism is working at all.{" "}
+            <strong>Guardrail</strong> is what must not break.
+          </p>
+          <p>
+            Multi-match sessions with tap-through is a proxy. It is a leading
+            indicator I can read in two weeks, not the thing I am claiming to
+            improve. Shipping the feature and reporting only the proxy would be
+            marking my own homework.
+          </p>
+        </Callout>
         <Table
           head={["Metric", "Current", "Target", "Measurement source"]}
           rows={[
             [
               <>
-                <strong>Goal.</strong> Multi-match sessions with tap through
+                <strong>Outcome.</strong> Match-day DAU, and D30 retention for
+                the exposed cohort
+              </>,
+              "Not baselined",
+              "Read at Phase 2, no target pre-baseline",
+              "Existing session events, cohorted by exposure",
+            ],
+            [
+              <>
+                <strong>Proxy.</strong> Multi-match sessions with tap through
               </>,
               "Not baselined",
               "Set after two weeks of baseline",
@@ -160,22 +184,59 @@ export default function Page() {
 
       {/* ---------- 2 ---------- */}
       <Section n="2." title="Scope">
-        <Sub>2.1 In scope</Sub>
+        <Sub>2.1 In scope, v1 frozen</Sub>
+        <Callout tone="good" label="This list is the contract">
+          <p>
+            Everything below ships in v1. Everything not on it waits, including
+            things described later in this document for context. If a section
+            further down implies more than this, this list wins.
+          </p>
+        </Callout>
         <List>
           <li>
-            Chronological cross-match incident feed on the Live or Home tab
+            <strong>Cricket only.</strong> No football incidents, no sport
+            filter, no Brazil.
           </li>
           <li>
-            Match context chip per item: teams, current score, over and ball for
-            cricket, minute for football
+            Chronological cross-match incident feed on the Live or Home tab.
+            Strictly time-ordered, no ranking.
           </li>
-          <li>Deep link from any item into the match centre at that incident</li>
           <li>
-            Filter between all live matches and my teams, plus a sport filter
+            Wickets and milestones only. Not every ball, not DRS reviews in
+            progress.
           </li>
-          <li>Default cricket incident filter of wickets and milestones only</li>
-          <li>Correction and retraction handling for overturned incidents</li>
+          <li>
+            Match context chip per item: teams, current score, over and ball
+          </li>
+          <li>Deep link from any item into that ball in the match centre</li>
+          <li>A single filter: all live matches, or my teams</li>
+          <li>
+            <strong>Correction and retraction handling.</strong> Not optional,
+            see below.
+          </li>
+          <li>
+            The upcoming-fixtures empty state, reusing the existing fixtures
+            component
+          </li>
         </List>
+
+        <Callout tone="flag" label="Why corrections are in v1, and what that costs">
+          <p>
+            An earlier draft of my prioritisation said v1 could skip the
+            correction pipeline. That was wrong, and it made the item look
+            cheaper than it is. A cricket feed whose headline incidents are
+            wickets cannot ship without handling a wicket being reversed on
+            review, because DRS reversals are routine rather than an edge case,
+            and a feed that says OUT when the batter is not out is worse than no
+            feed.
+          </p>
+          <p>
+            The honest consequence: my three person-month estimate covers a
+            product that includes this, and it is still my estimate rather than
+            engineering&apos;s. If corrections turn out to need a provider change,
+            this is the line item that moves.
+          </p>
+        </Callout>
 
         <Sub>2.2 Out of scope</Sub>
         <List>
@@ -188,7 +249,17 @@ export default function Page() {
             Personalised or ranked feed ordering. Chronological with a filter is
             enough for v1.
           </li>
-          <li>Pre-match and post-match content. Live incidents only.</li>
+          <li>
+            Pre-match and post-match content, with one carve-out: the
+            upcoming-fixtures empty state is in scope, because a feed that
+            renders blank when nothing is live fails the reason it exists. It
+            reuses the existing fixtures component rather than building new
+            content.
+          </li>
+          <li>
+            Football, the sport filter and the Brazil market. All Phase 2 or
+            later.
+          </li>
         </List>
 
         <Sub>2.3 Assumptions and dependencies</Sub>
@@ -226,11 +297,17 @@ export default function Page() {
         <Sub>2.4 Market implications, India and Brazil</Sub>
         <p>
           India is cricket primary with a large existing base across tier-1 (IPL)
-          and tier-2 domestic coverage, so the feed will be cricket heavy by
-          default there. Brazil is football only, so cricket incidents should be
-          suppressed entirely by locale rather than pushed down the list.
-          Otherwise Brazilian users open to a feed that is mostly irrelevant to
-          them.
+          and tier-2 domestic coverage, so the feed is cricket heavy by default
+          there. Brazil is football first, so cricket is off by default in that
+          locale rather than pushed down the list.
+        </p>
+        <p>
+          <strong>Locale sets the default and nothing more.</strong> An explicit
+          follow or sport preference always wins: a cricket fan in São Paulo who
+          follows India gets India, and the market assumption never overrides
+          something the user has actually told us. Treating locale as identity
+          rather than as a starting guess is how products end up telling users
+          what they are allowed to be interested in.
         </p>
         <p>
           Portuguese localisation is only a pilot and is not committed this
@@ -372,10 +449,55 @@ export default function Page() {
             ],
             [
               <strong key="b">US2.1</strong>,
-              "No matches are live in any sport available to the user",
+              "No matches are live and fixtures data is available",
               "The user opens the Live tab",
-              "The upcoming fixtures empty state renders in 100% of such sessions. Never a blank screen, never an error",
+              "The upcoming fixtures empty state renders, never a blank screen",
               <span key="b2" className="whitespace-nowrap font-medium text-good">
+                v1
+              </span>,
+            ],
+            [
+              <strong key="b3">US2.2</strong>,
+              "No matches are live and the fixtures call fails or the device is offline",
+              "The user opens the Live tab",
+              "A cached fixtures list renders if one exists, otherwise an explicit retry state. Never a blank screen and never a silent failure",
+              <span key="b4" className="whitespace-nowrap font-medium text-good">
+                v1
+              </span>,
+            ],
+            [
+              <strong key="e1">US4.1</strong>,
+              "An incident is already rendered in the feed",
+              "The provider sends a correction reversing it",
+              "The item visibly updates or retracts within 10 seconds, and feed_item_corrected fires",
+              <span key="e2" className="whitespace-nowrap font-medium text-good">
+                v1
+              </span>,
+            ],
+            [
+              <strong key="f1">US4.2</strong>,
+              "The device has been offline for a period during live play",
+              "Connectivity returns",
+              "Missed incidents backfill in correct chronological position, with no duplicates and no gaps",
+              <span key="f2" className="whitespace-nowrap font-medium text-good">
+                v1
+              </span>,
+            ],
+            [
+              <strong key="g1">US5.1</strong>,
+              "The my-teams filter is active and the user follows nothing",
+              "The user opens the feed",
+              "The feed falls back to all live matches rather than rendering empty, and the active filter state is visible",
+              <span key="g2" className="whitespace-nowrap font-medium text-good">
+                v1
+              </span>,
+            ],
+            [
+              <strong key="h1">US5.2</strong>,
+              "A feed item's target match centre is unavailable",
+              "The user taps it",
+              "The app shows an explicit error and stays in the feed. It never opens a blank match centre",
+              <span key="h2" className="whitespace-nowrap font-medium text-good">
                 v1
               </span>,
             ],
@@ -584,6 +706,24 @@ export default function Page() {
               </strong>,
             ],
             ["app_version", "Build number, for rollout comparison", "Yes"],
+            [
+              "install_id",
+              "Anonymous per-install identifier",
+              <strong key="i">
+                Yes, and it is the identifier retention is computed on, since
+                user_id is absent for signed-out sessions.
+              </strong>,
+            ],
+            [
+              "experiment_id, variant",
+              "Which test and which arm, for the Phase 2 split",
+              "Yes, from first exposure onward",
+            ],
+            [
+              "exposure_timestamp",
+              "When this install first saw the feed",
+              "Yes. Without it the arms cannot be aligned on time since exposure",
+            ],
             ["locale", "Market and language, drives cricket suppression", "Yes"],
             ["screen_name", "Surface the event fired on", "Yes"],
           ]}
@@ -611,8 +751,8 @@ export default function Page() {
             ],
             [
               "Match centre depth (guardrail)",
-              "Existing screen view events",
-              "Screens per match-centre visit, feed-exposed cohort vs holdout",
+              "Existing screen view events, joined on variant",
+              "Screens per match-centre visit, exposed arm against held-back arm",
             ],
           ]}
         />
@@ -651,7 +791,7 @@ export default function Page() {
             [
               "4",
               "High incident density, last over of a close chase",
-              "Importance weighting or throttling, so the feed does not become spam at exactly the moment engagement matters most.",
+              "Rate-limit to at most one item per over per match, keeping strict chronological order. Not importance ranking, which would break the ordering guarantee above and is a v2 decision.",
             ],
             [
               "5",
@@ -689,9 +829,9 @@ export default function Page() {
             ],
             [
               <strong key="b">2. Do people use it?</strong>,
-              "Everyone in India. Cricket first, football added once phase 1 is clean.",
+              "India, split 50/50 by install identifier. Concurrent control, same fixtures, same weeks.",
               "Does it move match-day DAU without hurting the match centre?",
-              "The goal metric and the guardrail, compared against the same period before launch.",
+              "Outcome, proxy and guardrail, exposed against held-back.",
             ],
             [
               <strong key="c">3. Does it travel?</strong>,
@@ -718,36 +858,47 @@ export default function Page() {
           </p>
         </Callout>
 
-        <Callout tone="flag" label="Phase 2's before and after is not a clean comparison either">
+        <Callout tone="flag" label="Why a concurrent split, not a before and after">
           <p>
-            Reading phase 2 against the equivalent period before launch controls
-            for seasonality better than a same-day holdout would, but it is
-            still confounded by the match calendar. If the pre-launch window
-            happened to have a bigger series or more marquee fixtures than the
-            post-launch window, DAU could move for reasons that have nothing to
-            do with the feed, in either direction.
+            An earlier version of this plan shipped Phase 2 to everyone in India
+            and compared against the weeks before launch. That is confounded by
+            the fixture calendar: a bigger series in one window moves DAU for
+            reasons that have nothing to do with the feed, and the guardrail
+            comparison is worse still, because match-centre depth moves with
+            match quality.
           </p>
           <p>
-            I would not fix this with a bigger statistical apparatus the sample
-            cannot support. The fix is the same one from the diagnosis case: I
-            would only trust this comparison for a large movement, roughly the
-            same fixture load in both windows, and I would sanity check it by
-            looking for the effect specifically on multi-match days, since a
-            single-match feed benefit that shows up equally on single-match days
-            would itself be a sign something else moved the number.
+            Splitting 50/50 by install identifier removes that entirely. Both
+            arms see the same fixtures in the same weeks. It costs half the
+            exposure, which at this scale is a real price, but a clean read on a
+            smaller sample beats a confounded read on all of it.
           </p>
         </Callout>
 
-        <Callout tone="flag" label="Rollback trigger">
+        <Callout tone="flag" label="Rollback trigger, operational">
           <p>
-            Revert the affected group to the previous home experience if any one
-            of these happens. Crash-free session rate drops more than 1
-            percentage point traceable to feed rendering. Match centre session
-            depth, the guardrail, drops more than 10% with no matching DAU gain.
-            Or the rate of corrected incidents passes an agreed threshold, which
-            would mean the underlying data is not reliable enough to support a
-            cross-match feed at all.
+            <strong>Owner:</strong> the on-call engineer can flip the feature
+            flag without approval. <strong>Mechanism:</strong> server-side flag,
+            no app release required. <strong>Window:</strong> any rolling 24
+            hours during Phase 2, evaluated once at least 500 exposed sessions
+            have accumulated so a handful of bad sessions cannot trip it.
           </p>
+          <p>Roll back if any one of these holds against the held-back arm:</p>
+          <ul className="mt-2 list-disc space-y-1 pl-5 text-[15px]">
+            <li>
+              Crash-free session rate in the exposed arm is more than 1
+              percentage point below the control
+            </li>
+            <li>
+              Match-centre depth in the exposed arm is more than 10% below
+              control, with no offsetting gain in the outcome metric
+            </li>
+            <li>
+              More than 2% of rendered incidents require correction, which means
+              the provider data cannot support a cross-match feed
+            </li>
+            <li>Incident latency p95 exceeds 15 seconds for over an hour</li>
+          </ul>
         </Callout>
       </Section>
 

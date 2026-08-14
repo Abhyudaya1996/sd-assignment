@@ -94,11 +94,42 @@ export default function Page() {
 
       <DetailStart note="Three ranked hypotheses, what I would pull to test each, the two experiments, and the rule I would use to act on the results." />
 
-      <Callout label="Read before hypothesising">
+      <Callout label="Step zero: check the metrics mean what we think">
         <p>
-          These two symptoms plausibly share one cause, a shift toward lower
-          intent event tourist acquisition, so I would look for a single
-          explanation covering both before assuming two separate problems.
+          Before hypothesising I would confirm the numbers describe what they
+          appear to describe. &ldquo;D7 retention looks weaker by day 10
+          post-tournament&rdquo; needs definition before it can be diagnosed.
+        </p>
+        <ul className="mt-2 list-disc space-y-1 pl-5 text-[15px]">
+          <li>
+            Exact DAU and MAU windows, and whether match-day DAU counts a
+            calendar day or a match window
+          </li>
+          <li>
+            Install-day alignment, so a D7 number is not being compared across
+            cohorts measured from different anchors
+          </li>
+          <li>
+            Right-censoring: recent installs have not had time to reach D10, and
+            including them drags the curve down mechanically
+          </li>
+          <li>
+            Day-of-week and fixture exposure, since a cohort acquired mid-week
+            with no weekend fixture has fewer chances to return
+          </li>
+        </ul>
+        <p>
+          If any of these differ between the two tournaments, part of the gap is
+          measurement rather than behaviour, and I would rather find that in an
+          afternoon than build a quarter on it.
+        </p>
+      </Callout>
+
+      <Callout label="Then the framing">
+        <p>
+          The two symptoms plausibly share one cause, a shift toward lower-intent
+          event-tourist acquisition, so I would look for a single explanation
+          covering both before assuming two separate problems.
         </p>
       </Callout>
 
@@ -124,12 +155,35 @@ export default function Page() {
           title="Onboarding or activation friction for new users at peak load"
         >
           <p>
-            A new sign-up step, a changed notification opt-in flow, or
-            performance problems such as slow resume and crashes during peak
-            tournament traffic would hurt new users disproportionately, since
-            they have no loyalty built up, while existing users tolerate friction
-            because they are already invested. This would show up as a worse
-            activation funnel for the tournament cohort specifically.
+            New users have no loyalty built up, so friction hurts them
+            disproportionately while existing users tolerate it. This would show
+            as a worse activation funnel for the tournament cohort specifically.
+          </p>
+          <p>
+            As written that is three different causes wearing one label, and a
+            hypothesis that cannot be falsified as a unit is not much use. Split
+            into ones that can be:
+          </p>
+          <ul className="mt-2 list-disc space-y-1 pl-5 text-[15px]">
+            <li>
+              <strong>H2a, flow change.</strong> A sign-up or opt-in step was
+              added or altered before this tournament. Falsified by a diff of
+              shipped changes plus step-level funnel conversion.
+            </li>
+            <li>
+              <strong>H2b, performance under load.</strong> Crashes or resume
+              latency degraded at peak traffic. Falsified by crash-free rate and
+              p95 resume during peak against off-peak.
+            </li>
+            <li>
+              <strong>H2c, notification volume.</strong> Tournament-period send
+              volume drove opt-outs or uninstalls. Falsified by sends per user
+              and opt-out rate across the two tournaments.
+            </li>
+          </ul>
+          <p>
+            Each has a different owner and a different fix, which is the practical
+            reason to separate them.
           </p>
         </Hypothesis>
 
@@ -212,31 +266,46 @@ export default function Page() {
       </Section>
 
       <Section n="3." title="Two experiments, and an honest constraint on both">
-        <Callout tone="flag" label="Run the power calculation before designing the test">
+        <Callout tone="flag" label="I ran the power calculation, and it changed my answer">
           <p>
-            The Play Store lists SD Live in the 10,000 to 50,000 cumulative
-            install band. A single tournament cohort is a fraction of that. To
-            detect a 3 to 5 percentage point retention difference on a roughly
-            20% baseline, you need somewhere around 3,000 users per arm at
-            conventional power. That is not available here, and possibly not
-            available in total.
+            I originally wrote that experiments here are underpowered and could
+            not be run. Then I did the arithmetic, and it does not support that.
+            At a 20% baseline, 80% power and a two-sided 5% test, the sample
+            needed per arm is:
+          </p>
+          <ul className="mt-2 list-disc space-y-1 pl-5 text-[15px]">
+            <li>
+              <strong>+3 points:</strong> about 2,940 per arm. Not available.
+            </li>
+            <li>
+              <strong>+5 points:</strong> about 1,090 per arm. Probably not.
+            </li>
+            <li>
+              <strong>+10 points:</strong> about 290 per arm.{" "}
+              <strong>Plausibly available</strong> in a single tournament cohort,
+              even at the 10,000 to 50,000 install band.
+            </li>
+          </ul>
+          <p>
+            My action threshold is a 10-point move. So the test I actually care
+            about is the one I can run. What I cannot do is detect small effects,
+            which means the design has to chase a large one and I have to accept
+            that a real 3-point gain will be invisible to me.
           </p>
           <p>
-            So a clean 50/50 A/B test on a small effect would produce a result
-            that looks like an answer and is not one. Better to say that up front
-            than run it and report noise as a finding.
+            Before designing anything I would pull the actual eligible cohort
+            size and the real baseline retention, because both numbers above move
+            with them. The point is that the power calculation is a five-minute
+            input to the design, not a reason to avoid designing.
           </p>
         </Callout>
 
-        <p>
-          That does not mean not experimenting. It means changing what counts as
-          evidence:
-        </p>
+        <p>That shapes the design rather than preventing it:</p>
         <List>
           <li>
-            <strong>Only chase large effects.</strong> A 15 to 20 point swing is
-            detectable at this scale. A 3 point one is not. So test changes big
-            enough to matter, not copy tweaks.
+            <strong>Only chase large effects.</strong> A 10 point swing is
+            detectable at roughly 290 per arm. A 3 point one needs ten times
+            that. So test changes big enough to matter, not copy tweaks.
           </li>
           <li>
             <strong>Use sequential and pre and post cohort comparison</strong>{" "}
@@ -255,16 +324,25 @@ export default function Page() {
 
         <Sub>1. Activation nudge for tournament-acquired users</Sub>
         <p>
-          At signup, prompt new users to follow a favourite team or player
-          immediately, against the standard onboarding. This directly tests
-          whether personalising the moment of acquisition converts event tourists
-          into returning users, which turns the H1 diagnosis into something
-          actionable rather than just an explanation.
+          <strong>Treatment:</strong> an in-product prompt during first-run
+          onboarding asking the new user to follow a team or player, against
+          standard onboarding with no prompt. In-product only. This is a
+          different lever from any push notification, and I have kept the two
+          separate rather than blurring them.
         </p>
         <p>
-          Given the sample constraint, I would run this as a full ship at the
-          start of the next tournament with a pre and post cohort read on D7 and
-          D10, not a split test, and I would only act on a large movement.
+          <strong>Design:</strong> randomised 50/50 on install identifier, run
+          across a single tournament. At roughly 290 per arm this is powered for
+          the 10-point move that is also my action threshold, so it is a real
+          test rather than a historical comparison. Randomising concurrently also
+          removes the fixture-calendar confound that a tournament-against-last-
+          tournament read would carry.
+        </p>
+        <p>
+          <strong>Read:</strong> D7 and D10 retention by arm, with the share of
+          users who set at least one follow as the intermediate check. If the
+          follow rate does not move, the treatment did not work and the retention
+          number is not worth interpreting.
         </p>
 
         <Sub>2. Post-tournament win-back campaign</Sub>
@@ -283,14 +361,19 @@ export default function Page() {
           resolution.
         </p>
 
-        <Callout tone="accent" label="Both experiments are built, not just described">
+        <Callout tone="accent" label="How this relates to the notification model">
           <p>
-            The notification strategy page runs a tournament installer cohort
-            through thirty days of actual copy. Its day 1 push is experiment 1,
-            the follow prompt fired against a live match. Its day 12 push, five
-            days after the day-7 final, is experiment 2, the win-back. Reading
-            them there shows what a user actually receives if this plan ships,
-            not just what the plan says it will do.
+            The notification strategy page runs a tournament-installer cohort
+            through thirty days of real copy, and its day 12 push is this
+            win-back experiment written as the actual notification.
+          </p>
+          <p>
+            Its day 1 push is <strong>not</strong> experiment 1. Experiment 1 is
+            an in-product onboarding prompt; the day 1 push is a follow prompt
+            sent to users who finished onboarding without setting one. Different
+            channel, different eligibility, different mechanism. They are
+            complementary levers and I would test them separately, because
+            running both at once means neither result is attributable.
           </p>
         </Callout>
       </Section>
@@ -311,11 +394,13 @@ export default function Page() {
               If channel-segmented retention shows the gap concentrated in one or
               two channels
             </strong>{" "}
-            retaining well below the organic baseline, say under half, then move
-            acquisition spend away from those channels even though it lowers raw
-            install and DAU numbers. The stated objective is D30 retention first,
-            not top-line installs. This one needs no experiment at all, only the
-            data pull in section 2, which is why I would do it first.
+            retaining well below the organic baseline, say under half, then look
+            at cost before cutting. Retention rate alone is the wrong input: a
+            channel that retains half as well but costs a third as much is still
+            the better buy. The decision metric is{" "}
+            <strong>cost per retained user at D30</strong>, and I would cut on
+            that. This needs no experiment at all, only the data pull in section
+            2, which is why I would do it first.
           </li>
           <li>
             <strong>If the activation nudge shows a large movement</strong> on D7
@@ -332,11 +417,13 @@ export default function Page() {
             standing playbook tied to every major tournament&apos;s end date.
           </li>
           <li>
-            <strong>If neither moves the needle</strong>, treat the gap as
-            structural. Tournament driven users are simply worth less over their
-            lifetime, closer to H3 or event-only interest, so adjust CAC targets
-            and channel spend accordingly rather than chasing a retention parity
-            that may not be achievable for that type of user.
+            <strong>If neither moves the needle</strong>, that is not yet
+            evidence these users are worth less. A null result at this sample
+            size is equally consistent with low power, a weak treatment, or
+            broken instrumentation, and I would check those three before
+            concluding anything about the users. Only if the follow rate moved
+            and retention still did not would I treat the gap as structural, and
+            even then the decision is about spend, not worth.
           </li>
         </List>
 

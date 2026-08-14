@@ -196,7 +196,7 @@ export const COHORTS: Cohort[] = [
         title: "Stumps, Day 1",
         body: "India 287/4. Gill 112*, Jaiswal 74.",
         cta: "Day 1 report",
-        rule: "A Test runs five days and almost nothing inside a single over is urgent. One notification per session break plus the day-close summary. Users want the shape of the day, not every delivery.",
+        rule: "A Test runs five days and almost nothing inside a single over is urgent. One day-close summary per day, plus genuine milestones, capped at two per day. Not one per session break: three sessions across five days is fifteen notifications from a single match, which would consume the entire monthly budget for this cohort on its own.",
         tier: "milestone",
       },
       {
@@ -335,11 +335,11 @@ export const COHORTS: Cohort[] = [
       {
         day: 26,
         time: "18:00",
-        context: "Champions League final, user follows neither club",
+        context: "Champions League final. User follows neither club, but opted into big-moment alerts at onboarding",
         title: "Champions League final tonight",
-        body: "You do not follow either club. Want the goals as they go in?",
+        body: "You asked to hear about the big ones. Want the goals as they go in?",
         cta: "Yes, just tonight",
-        rule: "This is the separate major event category, and it asks rather than assumes. It does not override quiet hours or the per-club setting. A product that quietly ignores a user's notification settings for one big night wins that night and loses the permission permanently.",
+        rule: "The consent for this was given earlier, at onboarding, when the user opted into a major-events category. This push is not the first contact, it is the confirmation. A user who never opted into that category gets nothing tonight, not even the ask, because an unsolicited push asking permission is still an unsolicited push. It also does not override quiet hours.",
         tier: "live",
       },
       {
