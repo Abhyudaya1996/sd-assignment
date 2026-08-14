@@ -250,7 +250,7 @@ export default function Page() {
 
       {/* ---------- 3 ---------- */}
       <Section n="3." title="User flow">
-        <Sub>3.2 Screen by screen breakdown</Sub>
+        <Sub>3.1 Screen by screen breakdown</Sub>
         <Table
           head={["#", "Screen or state", "What the user sees", "Action", "Next"]}
           align={["right", "left", "left", "left", "left"]}
@@ -293,7 +293,7 @@ export default function Page() {
           ]}
         />
 
-        <Sub>3.3 Personas</Sub>
+        <Sub>3.2 Personas</Sub>
         <Table
           head={["Persona", "Context", "Primary need in this flow"]}
           rows={[
@@ -315,7 +315,7 @@ export default function Page() {
           ]}
         />
 
-        <Sub>3.4 User stories and acceptance criteria</Sub>
+        <Sub>3.3 User stories and acceptance criteria</Sub>
         <Table
           head={["US#", "Role", "Story", "Priority"]}
           rows={[
@@ -402,8 +402,8 @@ export default function Page() {
         />
       </Section>
 
-      {/* ---------- 5 ---------- */}
-      <Section n="5." title="Revenue potential">
+      {/* ---------- 4 ---------- */}
+      <Section n="4." title="Revenue potential">
         <p>
           Programmatic advertising is the current revenue source, so a new
           surface is new inventory. That is a real second-order benefit and it
@@ -435,7 +435,7 @@ export default function Page() {
           </p>
         </Callout>
 
-        <Sub>5.1 The guardrail on monetising this surface</Sub>
+        <Sub>4.1 The guardrail on monetising this surface</Sub>
         <p>
           Ad slots per feed screen is set to 1 in the model and I would hold it
           there for v1. The feed is being introduced specifically to give users a
@@ -451,7 +451,7 @@ export default function Page() {
           the revenue is visibly negligible, than in two years when it is not.
         </p>
 
-        <Sub>5.2 What this does not model</Sub>
+        <Sub>4.2 What this does not model</Sub>
         <List>
           <li>
             Sponsorship or branded modules, which the job description names as a
@@ -469,14 +469,14 @@ export default function Page() {
         </List>
       </Section>
 
-      {/* ---------- 8 ---------- */}
-      <Section n="8." title="Analytics events">
+      {/* ---------- 5 ---------- */}
+      <Section n="5." title="Analytics events">
         <p>
           Specified against GA4 with Mixpanel or Firebase, matching the stack in
           the job description.
         </p>
 
-        <Sub>8.1 Questions this feature must answer</Sub>
+        <Sub>5.1 Questions this feature must answer</Sub>
         <p>
           Written before the events, then worked backwards. Instrumentation
           specified from questions tends to be complete. Instrumentation
@@ -514,7 +514,7 @@ export default function Page() {
           ]}
         />
 
-        <Sub>8.2 Events to fire</Sub>
+        <Sub>5.2 Events to fire</Sub>
         <Table
           head={["Screen", "Event name", "Fires when", "Attributes"]}
           rows={[
@@ -562,7 +562,7 @@ export default function Page() {
           caption="Names are snake_case in object_action order, proposed and pending sign-off from engineering and analytics. A name that ships is permanent in practice, because renaming splits the data at the rename date."
         />
 
-        <Sub>8.3 Standard parameters</Sub>
+        <Sub>5.3 Standard parameters</Sub>
         <p>
           Sent on every event above, so they are not repeated per event. The
           fourth row is the one worth flagging.
@@ -589,7 +589,7 @@ export default function Page() {
           ]}
         />
 
-        <Sub>8.6 Metric mapping</Sub>
+        <Sub>5.4 Metric mapping</Sub>
         <Table
           head={["Metric from 1.3", "Events used", "Calculation"]}
           rows={[
@@ -617,7 +617,7 @@ export default function Page() {
           ]}
         />
 
-        <Sub>8.7 QA and validation</Sub>
+        <Sub>5.5 QA and validation</Sub>
         <p>
           Every event above verified on a staging session before release, checked
           in the GA4 DebugView and against a Mixpanel live view, signed off by
@@ -627,8 +627,8 @@ export default function Page() {
         </p>
       </Section>
 
-      {/* ---------- 9 ---------- */}
-      <Section n="9." title="Edge cases and error handling">
+      {/* ---------- 6 ---------- */}
+      <Section n="6." title="Edge cases and error handling">
         <Table
           head={["#", "Scenario", "Expected behaviour"]}
           align={["right", "left", "left"]}
@@ -672,8 +672,8 @@ export default function Page() {
         />
       </Section>
 
-      {/* ---------- 10 ---------- */}
-      <Section n="10." title="Rollout and rollback">
+      {/* ---------- 7 ---------- */}
+      <Section n="7." title="Rollout and rollback">
         <p>
           Three phases, each answering a different question.
         </p>
@@ -751,8 +751,8 @@ export default function Page() {
         </Callout>
       </Section>
 
-      {/* ---------- 11 ---------- */}
-      <Section n="11." title="Open questions and risks">
+      {/* ---------- 8 ---------- */}
+      <Section n="8." title="Open questions and risks">
         <Table
           head={["#", "Question or risk", "Owner", "Status"]}
           align={["right", "left", "left", "left"]}
