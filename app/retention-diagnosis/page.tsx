@@ -282,6 +282,17 @@ export default function Page() {
           back within days or it does not, and that is visible without fine
           resolution.
         </p>
+
+        <Callout tone="accent" label="Both experiments are built, not just described">
+          <p>
+            The notification strategy page runs a tournament installer cohort
+            through thirty days of actual copy. Its day 1 push is experiment 1,
+            the follow prompt fired against a live match. Its day 12 push, five
+            days after the day-7 final, is experiment 2, the win-back. Reading
+            them there shows what a user actually receives if this plan ships,
+            not just what the plan says it will do.
+          </p>
+        </Callout>
       </Section>
 
       <Section n="4." title="Decision rule">

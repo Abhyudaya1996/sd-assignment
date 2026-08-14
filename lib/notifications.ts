@@ -50,11 +50,11 @@ export const COHORTS: Cohort[] = [
     id: "tournament",
     name: "Tournament installer",
     tone: "Peak moments only",
-    who: "Installed during a big match, follows nobody, has no reason to return once the tournament ends.",
+    who: "Installed during a big match, follows nobody, has no reason to return once the tournament ends. This is the H1 event-tourist population from the retention diagnosis, walked forward thirty days.",
     setup: "Follows nothing. Notifications allowed at install.",
     cap: 8,
     principle:
-      "Someone who follows nothing has never told us what they care about, so almost everything we send is a guess. Send only the peak of a match, ask twice for a follow, then stop asking.",
+      "Someone who follows nothing has never told us what they care about, so almost everything we send is a guess. Send only the peak of a match, ask twice for a follow, then stop asking. Days 1 and 12 below are not illustrative copy, they are the two experiments the diagnosis case proposes, written as the actual notification.",
     pushes: [
       {
         day: 1,
@@ -63,7 +63,7 @@ export const COHORTS: Cohort[] = [
         title: "India v Australia starts in 20 minutes",
         body: "Follow India and we will only send you the moments that matter.",
         cta: "Follow India",
-        rule: "One follow prompt, timed to a live match. That is the only moment a brand new user has any reason to care who they follow.",
+        rule: "This is the retention diagnosis's activation-nudge experiment, written as the actual push rather than described in the abstract. One follow prompt, timed to a live match. That is the only moment a brand new user has any reason to care who they follow.",
         tier: "onboarding",
       },
       {
@@ -106,17 +106,17 @@ export const COHORTS: Cohort[] = [
         tier: "live",
       },
       {
-        day: 9,
+        day: 12,
         time: "09:00",
-        context: "Two days after the tournament ended",
+        context: "Five days after the tournament ended",
         title: "Tournament wrapped",
         body: "Every century, every collapse, in a two minute read.",
         cta: "Read the wrap",
-        rule: "This is the day this cohort goes quiet, so this is the day to send. It is the win-back push tested in the diagnosis case, and it is the single most important notification on this timeline.",
+        rule: "This is the retention diagnosis's win-back experiment, sent day 5 after the day-7 final, exactly the window proposed there, running as an actual push rather than a description of one. This is the day this cohort goes quiet, so this is the day to send, and it is the single most important notification on this timeline.",
         tier: "winback",
       },
       {
-        day: 14,
+        day: 15,
         time: "20:00",
         context: "No international cricket for five days",
         title: "Nothing sent",

@@ -357,6 +357,34 @@ export default function Page() {
           caption="The last row is the point of writing the table in terms of M. The input I am least sure about is the one that cannot change the answer. The inputs I am most confident in, Impact and Effort, are the ones that flip it."
         />
 
+        <Callout tone="flag" label="Where the base-invariance argument actually breaks">
+          <p>
+            It only holds cleanly for six of the eight items. Faster app-resume,
+            Live Feed, quiet hours, Timeline Preview, player statistics and the
+            prediction module are all genuine percentages of the current base,
+            so they shrink and grow with M together and their ratio to each
+            other never changes.
+          </p>
+          <p>
+            The Portuguese pilot and the ad-free tier are different. Their reach
+            was written as a fixed cohort size, roughly 50,000 to 80,000, not as
+            a share of M, because a pilot or a paywall audience is sized on its
+            own terms rather than as a slice of the existing base. At M in the
+            hundreds of thousands that distinction is invisible. At the
+            app&apos;s real size, in the 10,000 to 50,000 install band, it stops
+            being invisible: a fixed reach number sitting near or above the
+            entire current user base is not a small estimation error, it is a
+            sign the item was scoped for a company at a different stage.
+          </p>
+          <p>
+            That does not rescue the ranking claim for all eight items, so I
+            will not pretend it does. What it does is point the same direction
+            twice. Both items were already my bottom two on RICE, and the one
+            item I explicitly deprioritise, the ad-free tier, is now
+            deprioritised for a second, independent reason.
+          </p>
+        </Callout>
+
         <p>
           Four single notch changes, four different rankings. So I am not going to
           ask anyone to trust the scores. What the table is genuinely good for is

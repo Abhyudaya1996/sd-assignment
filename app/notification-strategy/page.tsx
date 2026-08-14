@@ -67,6 +67,38 @@ export default function Page() {
 
       <DetailStart note="The model below is the answer in working form. Pick a cohort, then step through what they receive across thirty days, and why each one is allowed to interrupt." />
 
+      <Callout tone="accent" label="This is the diagnosis case's experiments, running as real copy">
+        <p>
+          The retention diagnosis proposes two experiments for tournament
+          acquired users: an activation nudge at signup, and a win-back push
+          five to seven days after the tournament ends. The tournament installer
+          cohort below is that same population, and its day 1 and day 12 pushes
+          are those two experiments, written as the actual notification a user
+          would see rather than described in the abstract. If either experiment
+          shipped tomorrow, this is what it would say.
+        </p>
+      </Callout>
+
+      <Callout tone="flag" label="Where these numbers come from, and where they do not">
+        <p>
+          Every cap and cadence below is mine, not measured, in the same way the
+          RICE scores and the retention thresholds are mine elsewhere on this
+          site. I have no open-rate or uninstall data for SD Live, so a cap of
+          12 sends a month for a new follower is a considered starting point,
+          not a derived number.
+        </p>
+        <p>
+          What is not a guess is the direction of the logic. Every notification
+          strategy has one real job against the stated objective: earn enough
+          trust in the send to still be permitted to send on day thirty. Over
+          notification is not a UX complaint here, it is a direct D30 risk,
+          because a muted or uninstalled app cannot be reopened by any channel
+          it owns. I would set the actual caps from opt-out and mute-rate data
+          in the first two weeks, and treat every number below as the
+          hypothesis to test, not the answer.
+        </p>
+      </Callout>
+
       <Section title="Six cohorts, thirty days, actual copy">
         <p>
           Rules written as prose hide the thing that actually decides whether a

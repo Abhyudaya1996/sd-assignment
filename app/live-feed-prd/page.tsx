@@ -345,34 +345,60 @@ export default function Page() {
           off against these, so anything not written here is out of scope for the
           story.
         </p>
+
+        <Callout tone="flag" label="Scoped to what actually ships in each phase">
+          <p>
+            Scope says v1 is cricket only, and the rollout plan does not add
+            football until Phase 2. An acceptance criterion for launch cannot
+            require football behaviour that will not exist at launch, so US3.2
+            is written and signed off now but only becomes a gating criterion
+            when Phase 2 ships. Writing it against a phase that does not exist
+            yet would be the kind of inconsistency a founder catches on a
+            second read.
+          </p>
+        </Callout>
+
         <Table
-          head={["Scenario", "Given", "When", "Then"]}
+          head={["Scenario", "Given", "When", "Then", "Ships"]}
           rows={[
             [
               <strong key="a">US1.1</strong>,
               "Two or more matches are live and the user is on the Live tab",
               "A key incident is published in any of those matches",
               "It appears in the Live Feed within 5 seconds of appearing in its own match centre, with the correct match context chip",
+              <span key="a2" className="whitespace-nowrap font-medium text-good">
+                v1
+              </span>,
             ],
             [
               <strong key="b">US2.1</strong>,
               "No matches are live in any sport available to the user",
               "The user opens the Live tab",
               "The upcoming fixtures empty state renders in 100% of such sessions. Never a blank screen, never an error",
+              <span key="b2" className="whitespace-nowrap font-medium text-good">
+                v1
+              </span>,
             ],
             [
               <strong key="c">US3.1</strong>,
               "A cricket incident is visible in the feed",
               "The user taps it",
               "The correct match commentary opens, scrolled to that specific ball",
+              <span key="c2" className="whitespace-nowrap font-medium text-good">
+                v1
+              </span>,
             ],
             [
               <strong key="d">US3.2</strong>,
               "A football incident is visible in the feed",
               "The user taps it",
               "The correct match timeline opens, anchored to that minute",
+              <span key="d2" className="whitespace-nowrap font-medium text-flag">
+                Phase 2
+              </span>,
             ],
           ]}
+          caption="v1 launches on three criteria, all cricket. US3.2 is real and signed off, it gates Phase 2 rather than launch."
         />
       </Section>
 
@@ -689,6 +715,26 @@ export default function Page() {
             one match window is a few dozen sessions. That is enough to catch a
             crash and nowhere near enough for a DAU number to mean anything. The
             learning comes from phase 2.
+          </p>
+        </Callout>
+
+        <Callout tone="flag" label="Phase 2's before and after is not a clean comparison either">
+          <p>
+            Reading phase 2 against the equivalent period before launch controls
+            for seasonality better than a same-day holdout would, but it is
+            still confounded by the match calendar. If the pre-launch window
+            happened to have a bigger series or more marquee fixtures than the
+            post-launch window, DAU could move for reasons that have nothing to
+            do with the feed, in either direction.
+          </p>
+          <p>
+            I would not fix this with a bigger statistical apparatus the sample
+            cannot support. The fix is the same one from the diagnosis case: I
+            would only trust this comparison for a large movement, roughly the
+            same fixture load in both windows, and I would sanity check it by
+            looking for the effect specifically on multi-match days, since a
+            single-match feed benefit that shows up equally on single-match days
+            would itself be a sign something else moved the number.
           </p>
         </Callout>
 
