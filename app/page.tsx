@@ -66,8 +66,25 @@ export default function Home() {
         </div>
 
         <div
-          className="rise mt-7 flex flex-wrap items-center gap-2.5"
-          style={{ animationDelay: "280ms" }}
+          className="rise mt-7 rounded-lg border border-line bg-white p-5"
+          style={{ animationDelay: "240ms" }}
+        >
+          <p className="text-[11.5px] font-semibold uppercase tracking-[0.08em] text-faint">
+            How this was made
+          </p>
+          <p className="mt-1.5 text-[14.5px] leading-relaxed text-body">
+            I used AI to draft prose, build this site, and argue against my own
+            reasoning. The judgement is mine: the rankings, the two places I
+            overrode my own framework, the decision to show that the revenue case
+            does not work, and the call to put an idea that is not on the roadmap
+            in front of you. I build with these tools daily and would rather say
+            so than have you wonder.
+          </p>
+        </div>
+
+        <div
+          className="rise mt-6 flex flex-wrap items-center gap-2.5"
+          style={{ animationDelay: "300ms" }}
         >
           <Link
             href="/prioritisation"

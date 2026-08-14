@@ -418,7 +418,7 @@ export default function Page() {
         <Callout tone="flag" label="Read the model honestly">
           <p>
             At the app&apos;s current size the answer is a few thousand rupees a
-            month. That is not a rounding error in the argument, it{" "}
+            month. Not a rounding error in the argument. It{" "}
             <strong>is</strong> the argument.{" "}
             <strong>
               Live Feed cannot be justified on advertising revenue and I am not

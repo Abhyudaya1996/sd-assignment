@@ -52,6 +52,14 @@ export const NAV: NavItem[] = [
     brief:
       "How would your notification strategy differ for a T20 match vs a Test match, and for a football league match vs a knockout final? A cricket fan and a football fan both open the app on a day with no live match for their sport. What, specifically, keeps each of them coming back?",
   },
+  {
+    href: "/auction-league",
+    label: "Auction League",
+    blurb:
+      "Beyond the brief. The one idea I found that fixes the quiet day at the root, with a working auction to try.",
+    brief:
+      "Not asked for in the brief. The roadmap given was a sample, so this is my answer to whether there is anything more engaging and more retention-worthy than the eight items on it.",
+  },
 ];
 
 export const PARTS = NAV.filter((n) => n.href !== "/");

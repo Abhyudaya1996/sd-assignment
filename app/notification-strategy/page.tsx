@@ -79,23 +79,69 @@ export default function Page() {
         </p>
       </Callout>
 
-      <Callout tone="flag" label="Where these numbers come from, and where they do not">
+      <Callout tone="flag" label="Size the problem before building the fix">
         <p>
-          Every cap and cadence below is mine, not measured, in the same way the
-          RICE scores and the retention thresholds are mine elsewhere on this
-          site. I have no open-rate or uninstall data for SD Live, so a cap of
-          12 sends a month for a new follower is a considered starting point,
-          not a derived number.
+          A reviewer pushed back on this section and he was right, so I have
+          rewritten it. The model below designs an elaborate response to
+          over-notification without ever measuring how bad over-notification
+          actually is at SD Live. That is backwards. The first question is not
+          what the caps should be, it is{" "}
+          <strong>how many users leave because of a notification.</strong>
         </p>
         <p>
-          What is not a guess is the direction of the logic. Every notification
-          strategy has one real job against the stated objective: earn enough
-          trust in the send to still be permitted to send on day thirty. Over
-          notification is not a UX complaint here, it is a direct D30 risk,
-          because a muted or uninstalled app cannot be reopened by any channel
-          it owns. I would set the actual caps from opt-out and mute-rate data
-          in the first two weeks, and treat every number below as the
-          hypothesis to test, not the answer.
+          Four numbers answer that, and all four are available before writing a
+          line of code:
+        </p>
+        <List>
+          <li>
+            <strong>Uninstalls within 24 hours of a push.</strong> Firebase
+            reports <code>app_remove</code> on Android. Join it to push send logs
+            and you have the number directly. This is the one that sizes the
+            problem.
+          </li>
+          <li>
+            <strong>Push token invalidation rate.</strong> The cross-platform
+            proxy, and the only real option on iOS, where no uninstall event
+            exists.
+          </li>
+          <li>
+            <strong>Notification permission revoked.</strong> Check permission
+            status on every app open and chart the trend. A user who revokes has
+            not left, but is now unreachable.
+          </li>
+          <li>
+            <strong>Per-channel disable rate, Android.</strong> Users can switch
+            off one notification type without touching the rest. It is the
+            earliest warning available and the most specific, because it tells
+            you which category is doing the damage.
+          </li>
+        </List>
+        <p>
+          <strong>The honest possibility is that the number is small.</strong> At
+          10,000 to 50,000 installs, uninstalls-after-push may be a handful a
+          week, in which case the six-cohort system below is over-engineered for
+          this stage and the correct build is much simpler: basic quiet hours,
+          per-category toggles, and nothing else. One query settles which of those
+          two worlds we are in. Shipping a suppression engine for an unconfirmed
+          problem does not.
+        </p>
+      </Callout>
+
+      <Callout label="So what is the model below for">
+        <p>
+          It is the designed response if the data says there is a real problem,
+          and the reference for what good looks like if it says there is not.
+          Every cap and cadence in it is mine, not measured, the same way the
+          RICE scores are mine elsewhere on this site. Treat each number as a
+          hypothesis to test against opt-out and mute-rate data in the first two
+          weeks, not as an answer.
+        </p>
+        <p>
+          What is not a guess is the direction of the logic. A notification
+          strategy has one job against the stated objective: earn enough trust in
+          the send to still be permitted to send on day thirty. That framing
+          holds whether the current problem is severe or trivial, because a muted
+          or uninstalled app cannot be reopened by any channel it owns.
         </p>
       </Callout>
 
@@ -240,6 +286,7 @@ export default function Page() {
 
       <PageNav
         prev={{ href: "/competitor-teardown", label: "Competitor Teardown" }}
+        next={{ href: "/auction-league", label: "Auction League" }}
       />
     </Article>
   );

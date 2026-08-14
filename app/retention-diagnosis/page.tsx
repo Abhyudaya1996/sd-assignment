@@ -223,8 +223,8 @@ export default function Page() {
           </p>
           <p>
             So a clean 50/50 A/B test on a small effect would produce a result
-            that looks like an answer and is not one. I would rather say that up
-            front than run it and report noise as a finding.
+            that looks like an answer and is not one. Better to say that up front
+            than run it and report noise as a finding.
           </p>
         </Callout>
 
@@ -248,8 +248,8 @@ export default function Page() {
             <strong>Add qualitative evidence deliberately.</strong> At a few
             thousand users, twenty conversations with people who installed during
             the tournament and never came back will teach more than an
-            underpowered test. That is not a consolation prize, it is the right
-            instrument for the sample size.
+            underpowered test. Not a consolation prize. The right instrument for
+            the sample size.
           </li>
         </List>
 
@@ -299,8 +299,8 @@ export default function Page() {
         <Callout label="On the thresholds below">
           <p>
             The bars are set deliberately high, because at this sample size a
-            small movement cannot be distinguished from noise. I would rather
-            miss a real 3 point gain than act on a fake one, and I would agree
+            small movement cannot be distinguished from noise. Missing a real 3
+            point gain costs less than acting on a fake one. I would agree
             these bars with whoever owns the numbers before running anything.
           </p>
         </Callout>

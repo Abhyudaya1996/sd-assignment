@@ -51,6 +51,17 @@ export function IconTeardown(p: P) {
   );
 }
 
+export function IconGavel(p: P) {
+  return (
+    <svg viewBox="0 0 24 24" {...base} {...p}>
+      <path d="m13.5 4.5 6 6M16.5 1.5l6 6M15 6 6 15M18 9l-9 9" />
+      <path d="m9.5 10.5 4 4" />
+      <path d="M3 21h9" />
+      <path d="m7.5 12.5-4 4a2.1 2.1 0 0 0 3 3l4-4" />
+    </svg>
+  );
+}
+
 export function IconBell(p: P) {
   return (
     <svg viewBox="0 0 24 24" {...base} {...p}>
@@ -150,4 +161,5 @@ export const PART_ICONS: Record<string, (p: P) => React.ReactElement> = {
   "/retention-diagnosis": IconDiagnose,
   "/competitor-teardown": IconTeardown,
   "/notification-strategy": IconBell,
+  "/auction-league": IconGavel,
 };

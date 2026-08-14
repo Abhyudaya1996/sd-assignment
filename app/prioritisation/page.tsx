@@ -277,8 +277,8 @@ export default function Page() {
       <Section title="Before I use these scores, here is where they are weak">
         <p>
           I scored the backlog honestly, then tested whether the scores could
-          survive being questioned. They mostly cannot, and I would rather say
-          that than present the table as an answer.
+          survive being questioned. They mostly cannot. So I am not presenting the
+          table as an answer.
         </p>
         <p>
           Every number above is mine, not measured. The reach shares are my
@@ -388,15 +388,15 @@ export default function Page() {
         <p>
           Four single notch changes, four different rankings. So I am not going to
           ask anyone to trust the scores. What the table is genuinely good for is
-          making my assumptions visible so they can be argued with. The decision
-          itself I would rather make on a question the table cannot answer:{" "}
+          making my assumptions visible so they can be argued with. The decision comes
+          down to a question the table cannot answer:{" "}
           <strong>
             which of these changes what a new user does in their first thirty
             days?
           </strong>
         </p>
 
-        <Callout tone="accent" label="The mismatch worth naming">
+        <Callout tone="accent" label="The mismatch">
           <p>
             The Reach column counts everyone using the app today. D30 retention
             is not about everyone using the app today. It is about people in
@@ -476,7 +476,7 @@ export default function Page() {
             fiction. V1 should be cricket only, wickets and milestones only, with
             no correction pipeline. Details in the Live Feed PRD.
           </p>
-          <Callout tone="flag" label="A second risk worth naming honestly">
+          <Callout tone="flag" label="A second risk, and it is a real one">
             <p>
               Live Feed is most valuable on days with several matches running at
               once, which mostly means tournament days. the diagnosis case argues that
@@ -527,8 +527,8 @@ export default function Page() {
 
       <Section title="Where I have departed from the scores, stated plainly">
         <p>
-          My top 3 is not the table&apos;s top 3, and I would rather be explicit
-          about that than let it pass quietly.
+          My top 3 is not the table&apos;s top 3. Better to say that plainly than
+          let it pass.
         </p>
         <List>
           <li>
@@ -579,7 +579,7 @@ export default function Page() {
         </Callout>
       </Section>
 
-      <Section title="Two things that are not on this list">
+      <Section title="Three things that are not on this list">
         <p>
           I am not substituting either of these for one of my three, because the
           exercise is to choose from the eight given. But the main risk of any
@@ -613,6 +613,27 @@ export default function Page() {
           exactly this as an experiment, and the notification strategy concludes that personalisation
           is the bridge that brings both cricket and football fans back on quiet
           days.
+        </p>
+
+        <Sub>3. A season-long auction league</Sub>
+        <p>
+          The roadmap I was given is a sample, so the fair question is whether
+          anything beats what is on it. One thing does, and it is the only idea
+          here that fixes the quiet day at the root rather than working around
+          it: give every user a squad drafted at a live auction, spread across
+          all ten franchises, so every match contains someone they own.
+        </p>
+        <p>
+          It is too big for this quarter and I have not put it in my top three.
+          It also has the strongest evidence behind it of anything in this
+          submission, because a group of people already run exactly this format
+          by hand in a spreadsheet rather than go without it.{" "}
+          <a
+            href="/auction-league/"
+            className="font-medium text-accent underline underline-offset-2 transition-opacity hover:opacity-70"
+          >
+            The full case, and a working auction to try.
+          </a>
         </p>
       </Section>
 
